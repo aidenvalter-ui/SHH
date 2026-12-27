@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e3">
+<title>The Imperial Dynasty</title>
+<style>
+:root{--ink:#24201f;--ivory:#f7f1e3;--cream:#fffaf0;--jade:#2f6b5b;--celadon:#cfe0d3;--gold:#b08a3e;--crimson:#96303a;--blue:#547a9b;--line:#dfd3ba}
+*{box-sizing:border-box}
+body{margin:0;background:#d9d0bd;color:var(--ink);font:16px/1.45 "Palatino Linotype",Palatino,"Noto Serif",Georgia,serif}
+#app{max-width:520px;margin:0 auto;min-height:100vh;background:var(--ivory);padding-bottom:92px;box-shadow:0 0 40px #0002}
+h1,h2,h3,p{margin:0}h1{font-size:28px;letter-spacing:.02em}h2{font-size:19px;color:var(--jade);margin:22px 0 10px;border-bottom:1px solid var(--gold);padding-bottom:4px}h3{font-size:16px}p{font-size:14px}
+section{padding:12px 14px}
+.banner{position:relative}.scene{display:block;width:100%;height:auto;aspect-ratio:400/190}
+.banner>div{position:absolute;inset:auto 0 0;padding:32px 16px 10px;background:linear-gradient(transparent,#1c1715d9);color:#fff8e8}
+.card{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 2px 8px #5a472015}
+.row{display:flex;align-items:center;gap:12px}.grow{flex:1;min-width:0}.stack{display:grid;gap:6px}
+.portrait{flex:none;border-radius:50%;border:3px solid var(--gold);background:var(--cream)}
+.seal{width:64px;height:64px;display:grid;place-items:center;background:var(--crimson);color:#fbeccb;border-radius:12px;font-size:28px}
+.btn{font:inherit;min-height:46px;padding:8px 16px;border-radius:11px;border:1px solid var(--jade);background:var(--cream);color:var(--jade);font-weight:700;cursor:pointer}
+.btn.primary{background:var(--jade);color:#fff8e8;box-shadow:inset 0 0 0 2px #e4cc8e66}
+.btn.quiet{border-color:var(--line);color:#6b5f52}.btn.wide{display:block;width:100%;margin-top:8px}.btn.big{font-size:19px;min-height:56px}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{color:#756a5c;font-size:13px;margin-top:6px}.bad{color:var(--crimson)}.good{color:var(--jade)}.coin{color:#7a5c1d;font-weight:700}
+.stat{display:grid;grid-template-columns:74px 1fr 30px;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+.stat i{height:9px;background:#e9e0cc;border-radius:9px;overflow:hidden}.stat b{display:block;height:100%}.stat em{font-style:normal;text-align:right}
+.log{list-style:none;margin:0;padding:0}.log li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}.log time{color:var(--gold);font-weight:700;flex:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid>p{grid-column:1/-1}
+.period,.tile,.kin{font:inherit;color:inherit;cursor:pointer;background:var(--cream);border:1px solid var(--line);border-radius:14px}
+.period{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 8px;border-top:5px solid var(--crimson)}.period.locked{border-top-color:#aaa}
+.zh{font-size:34px;color:var(--crimson);font-family:"Noto Serif CJK SC",serif}.tag{color:var(--jade);font-weight:700}
+.tile{padding:0;overflow:hidden}.tile span{display:block;padding:8px;font-size:14px;font-weight:700;min-height:56px}
+label{display:block;font-size:13px;font-weight:700;margin:10px 0 0;color:var(--jade)}
+input,select,textarea{display:block;width:100%;font:16px inherit;min-height:46px;padding:8px 10px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:var(--cream);color:var(--ink)}
+textarea{height:130px;font:12px monospace}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;background:var(--celadon)}.totals small{display:block}.totals strong{font-size:17px;overflow-wrap:anywhere}
+.line{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:5px 0;border-bottom:1px solid #eee4cf}.line.sum{border:0;border-top:2px solid var(--gold);font-weight:700}
+.estate{padding:0;overflow:hidden}.estate .scene{aspect-ratio:400/150}.estate .row{padding:10px 12px}
+.tier{text-align:center;position:relative;padding-bottom:14px}.tier h3{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:6px}
+.tier>div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.tier:not(:last-child)::after{content:"";position:absolute;bottom:0;left:50%;height:12px;border-left:2px solid var(--gold)}
+.kin{width:96px;padding:8px 4px;display:flex;flex-direction:column;align-items:center}.kin small{font-size:11px}.kin.dead{filter:grayscale(1);opacity:.65}.kin.you{border:2px solid var(--jade);background:var(--celadon)}
+#nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;display:grid;grid-template-columns:repeat(5,1fr);background:#28332f;border-top:3px solid var(--gold);padding-bottom:env(safe-area-inset-bottom)}
+#nav[hidden],#modal[hidden]{display:none}
+#nav button{background:none;border:0;color:#cfc6b2;font:12px inherit;padding:8px 0;min-height:60px;cursor:pointer}#nav span{display:block;font-size:21px}#nav .on{color:#f0d28c;background:#ffffff12}
+#modal{position:fixed;inset:0;background:#1b1614b0;display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--ivory);border-radius:20px 20px 0 0;border-top:4px solid var(--gold);padding:16px;animation:rise .25s ease-out}
+.sheet>.scene{border-radius:12px;margin-bottom:12px}.sheet h2{margin-top:0}.sheet p{margin-bottom:10px}.sheet .stat+.btn{margin-top:14px}.lead{font-size:16px}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+.news{text-align:center;border:3px double #b08a3e;border-radius:12px;padding:12px}button.news{text-align:left;width:100%;font:inherit;color:inherit}.news.death{background:#2b2a30;color:#f2ede3}.news.grave{background:#4a1f22;color:#f7e9dc}.news.imperial{background:#6e1f2a;color:#ffe7ad}.news.joy{background:#f6e8c6;color:#3a241c}.news h2,.news h3,.news p{color:inherit}.seal2{letter-spacing:.15em;font-size:13px}
+nav:not([hidden]){grid-template-columns:repeat(6,1fr)!important}nav button{min-width:0;padding-left:0;padding-right:0;font-size:11px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" hidden></nav>
+<div id="modal" hidden></div>
+<script>
+/* Period modules. A period is playable only when `rules` exists.
+   Figures are game approximations, not historical price data. */
+window.ID = window.ID || {};
+ID.periods = [
+ {id:'qin',name:'Qin',zh:'秦',years:'221–206 BCE'},
+ {id:'han',name:'Han',zh:'漢',years:'202 BCE–220 CE (Western / Eastern)'},
+ {id:'three',name:'Three Kingdoms',zh:'三國',years:'220–280 · Wei, Shu, Wu'},
+ {id:'jin',name:'Jin',zh:'晉',years:'266–420 (Western / Eastern)'},
+ {id:'sui',name:'Sui',zh:'隋',years:'581–618'},
+ {id:'tang',name:'Tang',zh:'唐',years:'618–907 · begins 714',
+  rules:{
+   startYear:714, currency:'cash', coin:'Kaiyuan copper cash',
+   era(y){ /* reign titles from 714 to the dynasty's end */
+     const e=[[713,'Kaiyuan'],[742,'Tianbao'],[756,'Zhide'],[758,'Qianyuan'],[760,'Shangyuan'],[762,'Baoying'],[763,'Guangde'],[765,'Yongtai'],[766,'Dali'],[780,'Jianzhong'],[784,'Xingyuan'],[785,'Zhenyuan'],[805,'Yongzhen'],[806,'Yuanhe'],[821,'Changqing'],[825,'Baoli'],[827,'Dahe'],[836,'Kaicheng'],[841,'Huichang'],[847,'Dazhong'],[860,'Xiantong'],[874,'Qianfu'],[880,'Guangming'],[881,'Zhonghe'],[885,'Guangqi'],[888,'Wende'],[889,'Longji'],[890,'Dashun'],[892,'Jingfu'],[894,'Qianning'],[898,'Guanghua'],[901,'Tianfu'],[904,'Tianyou']];
+     if(y>907) return 'After the Tang · '+y+' CE';
+     let c=e[0]; for(const r of e) if(y>=r[0]) c=r;
+     return c[1]+' '+(y-c[0]+1)+' · '+y+' CE';
+   },
+   places:['Chang’an','Luoyang','Yangzhou','Yizhou (Chengdu)','a village in Hedong','a village in Jiangnan'],
+   surnames:['Li','Wang','Zhang','Liu','Chen','Yang','Zhao','Pei','Cui','Lu','Zheng','Du','Wei','Xue'],
+   male:['Wei','Jun','Heng','Yuan','Zhao','Ming','Cheng','Rui','Shen','Lang','Bo','Qian'],
+   female:['Wan','Hui','Yue','Lan','Ying','Shu','Zhen','Rong','Jing','Xian','Ruo','Qing'],
+   backgrounds:{
+     poor:{name:'Impoverished household',wealth:600,status:8,job:'laborer'},
+     peasant:{name:'Peasant tenant family',wealth:1800,status:15,job:'farmer'},
+     farmer:{name:'Farmer family',wealth:4000,status:22,job:'farmer'},
+     artisan:{name:'Artisan family',wealth:7000,status:24,job:'artisan'},
+     merchant:{name:'Merchant family',wealth:30000,status:20,job:'merchant'},
+     military:{name:'Military family',wealth:12000,status:34,job:'soldier'},
+     scholar:{name:'Scholar family',wealth:14000,status:45,job:'teacher'},
+     gentry:{name:'Scholar-official family',wealth:38000,status:60,job:'official'},
+     official:{name:'Official’s family',wealth:60000,status:65,job:'official'},
+     noble:{name:'Aristocratic clan',wealth:220000,status:80,job:'official'},
+     heir:{name:'Crown Prince, the designated heir',wealth:400000,status:95,royal:'heir'},
+     prince:{name:'Emperor’s son or daughter',wealth:200000,status:90,royal:'prince'},
+     grandchild:{name:'Imperial grandchild, a prince’s household',wealth:90000,status:82,royal:'grandchild'},
+     collateral:{name:'Collateral imperial clan',wealth:15000,status:55,royal:'collateral'},
+     landowner:{name:'Landowning household',wealth:90000,status:40,job:'farmer'},
+     declined:{name:'Declined great house',wealth:3000,status:48,job:'teacher'}
+   },
+   jobs:{
+     laborer:{name:'Hired laborer',income:1800,min:14},
+     farmer:{name:'Farmer',income:3200,min:14},
+     artisan:{name:'Artisan',income:4800,min:14,smarts:30},
+     merchant:{name:'Merchant',income:8000,min:16,capital:8000,risk:.6},
+     soldier:{name:'Soldier',income:4200,min:18,health:50,male:true,risk:.2},
+     physician:{name:'Physician',income:9000,min:22,smarts:55},
+     teacher:{name:'Village teacher',income:5500,min:18,smarts:50},
+     palace:{name:'Palace attendant',income:7000,min:14,female:true,status:35},
+     official:{name:'Civil official',income:24000,min:22,smarts:65,exam:true,male:true},
+     priestess:{name:'Daoist priestess',income:3500,min:16,female:true,smarts:40}
+   },
+   property:[
+     {id:'hut',name:'Village house',price:5000,upkeep:300,yield:0,cap:5,art:'village'},
+     {id:'field',name:'Millet fields (20 mu)',price:12000,upkeep:400,yield:2200,land:true,art:'fields'},
+     {id:'shop',name:'Market shop',price:28000,upkeep:1500,yield:5200,art:'market'},
+     {id:'court',name:'Courtyard residence',price:60000,upkeep:3500,yield:0,cap:12,art:'courtyard'},
+     {id:'orchard',name:'Orchard estate',price:90000,upkeep:4000,yield:13000,land:true,art:'garden'},
+     {id:'teahouse',name:'Tea house',price:35000,upkeep:2000,yield:6400,art:'market'},
+     {id:'eatery',name:'Restaurant',price:45000,upkeep:3000,yield:8600,art:'market'},
+     {id:'weaving',name:'Weaving workshop',price:40000,upkeep:2500,yield:7400,art:'village'},
+     {id:'silk',name:'Silk works',price:250000,upkeep:20000,yield:48000,art:'village'},
+     {id:'caravanco',name:'Caravan company',price:600000,upkeep:70000,yield:140000,art:'market'},
+     {id:'house',name:'Great merchant house',price:1200000,upkeep:120000,yield:250000,art:'market'},
+     {id:'tenant',name:'Tenanted country estate',price:800000,upkeep:45000,yield:120000,land:true,art:'fields'},
+     {id:'retreat',name:'Mountain retreat',price:450000,upkeep:28000,yield:0,cap:20,art:'garden'},
+     {id:'compound',name:'Great clan compound',price:3000000,upkeep:160000,yield:0,cap:120,art:'mansion'},
+     {id:'mansion',name:'Garden mansion',price:300000,upkeep:22000,yield:0,cap:40,art:'mansion'}
+   ]
+  }},
+ {id:'song',name:'Song',zh:'宋',years:'960–1279 (Northern / Southern)',next:true},
+ {id:'yuan',name:'Yuan',zh:'元',years:'1271–1368'},
+ {id:'ming',name:'Ming',zh:'明',years:'1368–1644',next:true},
+ {id:'qing',name:'Qing',zh:'清',years:'1644–1912',next:true}
+];
+ID.period = id => ID.periods.find(p=>p.id===id);
+
+</script>
+<script>
+/* Events: `when` gates by circumstance; each choice changes stats.
+   fx keys: health, happy, smarts, status, money */
+ID.events = [
+ {id:'spring',art:'garden',when:p=>p.age>=4&&p.age<=12,title:'Qingming outing',text:'The family sweeps the ancestral graves, then the children run loose in the new grass.',choices:[['Listen to the elders’ stories',{smarts:4}],['Fly kites until dusk',{happy:7,health:2}]]},
+ {id:'brush',art:'study',when:p=>p.age>=6&&p.age<=12,title:'A borrowed brush',text:'A neighbor offers to teach you characters in exchange for chores.',choices:[['Accept and practice nightly',{smarts:9,happy:-2}],['Decline and play',{happy:5}]]},
+ {id:'fever',art:'village',when:p=>p.age>=1,w:.6,title:'Fever in the house',text:'A fever takes hold as the weather turns.',choices:[['Call a physician (800 cash)',{money:-800,health:3}],['Rest and drink ginger broth',{health:-9}]]},
+ {id:'lantern',art:'market',when:p=>p.age>=8,title:'Lantern Festival',text:'For these few nights the curfew is lifted and the streets blaze with lamps.',choices:[['Join the crowds (200 cash)',{money:-200,happy:9}],['Stay home quietly',{smarts:2,happy:-1}]]},
+ {id:'harvest',art:'fields',when:(p,y,g)=>p.age>=16&&(p.job==='farmer'||g.props.some(x=>x.id==='field'||x.id==='orchard')),title:'Drought',text:'The rains fail and the soil cracks.',choices:[['Hire carriers to haul water (1,500 cash)',{money:-1500,status:2}],['Endure a thin harvest',{money:-3000,happy:-6}]]},
+ {id:'poem',art:'study',when:p=>p.age>=16&&p.smarts>=55,title:'A poetry gathering',text:'Someone proposes a verse on the willow at parting. Every eye turns to you.',choices:[['Compose boldly',{status:6,happy:4}],['Praise another’s lines',{status:2}]]},
+ {id:'neighbor',art:'village',when:p=>p.age>=18&&p.money>2000,title:'A neighbor in need',text:'A neighbor cannot meet the tax levy and asks for help.',choices:[['Lend 1,500 cash',{money:-1500,status:5,happy:3}],['Refuse politely',{status:-3}]]},
+ {id:'caravan',art:'market',when:p=>p.job==='merchant',title:'Western caravan',text:'Sogdian traders offer a share in their next consignment.',choices:[['Invest 5,000 cash',{gamble:[5000,11000,.6]}],['Keep your capital',{}]]},
+ {id:'memorial',art:'palace',when:p=>p.job==='official',title:'A memorial to the throne',text:'Your superior asks you to sign a sharp criticism of a powerful minister.',choices:[['Sign it',{gambleStatus:[14,-18,.5]}],['Find a reason to abstain',{status:-2,happy:-3}]]},
+ {id:'rebellion',art:'gate',when:(p,y)=>y>=755&&y<=763&&p.age>=5,w:4,title:'The An Lushan rebellion',text:'War has broken out. Refugees crowd the roads and prices climb.',choices:[['Flee south with what you can carry',{money:-0.3,health:-5}],['Stay and guard the household',{gambleHealth:[0,-35,.65],status:3}]]},
+ {id:'aching',art:'courtyard',when:p=>p.age>=55,title:'Old bones',text:'The cold settles into your joints.',choices:[['Take tonics (1,200 cash)',{money:-1200,health:5}],['Walk in the garden daily',{health:2,happy:3}]]}
+];
+
+</script>
+<script>
+/* Original vector art, drawn in code. First-pass artwork: to be replaced by painted assets. */
+(function(){
+const skins=['#f6d7bc','#eec7a4','#e4b891'];
+function hash(s){let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+
+/* Portrait: varies by gender, age, rank (status), job, seed */
+function portrait(c,size=96){
+ const h=hash(c.seed), f=c.gender==='female', a=c.age;
+ const skin=skins[h%3], hair=a>=62?'#cfcac2':a>=48?'#6d6862':'#1f1a1c';
+ const rank=c.status>=75?3:c.status>=55?2:c.status>=30?1:0;
+ const robes=[['#9a8a70','#7d6f59'],['#5f7f78','#46625c'],['#3f5f86','#2e4766'],['#8e2f3c','#6d202c']];
+ let [r1,r2]=robes[rank];
+ const K=c.look,C={landowner:['#8a6f3c','#66522c'],empress:['#a3172f','#6e0f20'],poor:['#8b7d68','#6b5f4e'],peasant:['#9a8a6a','#6f6048'],gentry:['#3f6470','#2c4852'],farmer:['#a8936b','#806e4d'],artisan:['#7d6250','#5d4739'],merchant:['#4a4a52','#313138'],military:['#6d4a3c','#4d3229'],scholar:['#eeeae0','#b9b4a6'],official:['#3f6b4f','#2c4e39'],noble:['#a8323a','#7c222a'],declined:['#8a94a0','#66707c'],collateral:['#3f5f86','#2e4766'],grandchild:['#6d3f78','#512d5a'],prince:['#5b2a6e','#421d52'],heir:['#8e2442','#6a1830'],consort:['#c0485c','#932f44'],emperor:['#c98a1e','#9c6812']}[K];
+ if(C)[r1,r2]=C; else if(f&&rank<3) [r1,r2]=[['#a98d7c','#8a7061'],['#c67f82','#a46166'],['#6a9c8c','#4f7b6d']][rank];
+ const child=a<13, baby=a<3;
+ const fw=child?25:(f?22:24), fh=child?25:(f?27:28), cy=child?56:50;
+ let s=`<svg class="portrait" width="${size}" height="${size}" viewBox="0 0 100 100" role="img" aria-label="Portrait of ${c.given||'character'}"><rect width="100" height="100" fill="${['#dfe8df','#e7e0d0','#dce5ea','#efdfdc'][h%4]}"/><circle cx="50" cy="46" r="36" fill="#fff8" />`;
+ if(f&&!baby) s+=`<path d="M${50-fw-7} ${cy}Q${50-fw-5} ${cy-fh-14} 50 ${cy-fh-12}Q${50+fw+5} ${cy-fh-14} ${50+fw+7} ${cy}L${50+fw+3} ${cy+32}L${50-fw-3} ${cy+32}Z" fill="${hair}"/>`;
+ s+=`<path d="M12 100Q18 76 42 72L58 72Q82 76 88 100Z" fill="${r1}"/><path d="M42 72L60 100L50 100L36 75Z" fill="${r2}"/><path d="M58 72L45 87L50 93L64 75Z" fill="#f4ecdd"/>`;
+ s+=`<rect x="44" y="${cy+fh-9}" width="12" height="13" rx="4" fill="${skin}"/>`;
+ s+=`<ellipse cx="${50-fw+1}" cy="${cy+2}" rx="4" ry="6" fill="${skin}"/><ellipse cx="${50+fw-1}" cy="${cy+2}" rx="4" ry="6" fill="${skin}"/>`;
+ s+=`<path d="M${50-fw} ${cy-4}Q${50-fw} ${cy-fh} 50 ${cy-fh}Q${50+fw} ${cy-fh} ${50+fw} ${cy-4}Q${50+fw-2} ${cy+fh-8} 50 ${cy+fh-1}Q${50-fw+2} ${cy+fh-8} ${50-fw} ${cy-4}Z" fill="${skin}"/>`;
+ /* eyes, brows, nose, mouth */
+ const e=child?2.6:2.1;
+ for(const d of [-1,1]){const x=50+d*10;
+  s+=`<path d="M${x-5} ${cy-6-(h>>4)%2}Q${x} ${cy-9} ${x+5} ${cy-6}" stroke="${a>=62?'#999':'#332a28'}" stroke-width="${f?1:1.7}" fill="none" stroke-linecap="round"/><ellipse cx="${x}" cy="${cy}" rx="${e+1}" ry="${e}" fill="#241b1a"/><circle cx="${x+1}" cy="${cy-.8}" r=".8" fill="#fff"/>`;
+  s+=`<ellipse cx="${x+d*3}" cy="${cy+8}" rx="4.5" ry="2.5" fill="#d9706a" opacity="${f||child?.35:.12}"/>`;}
+ s+=`<path d="M50 ${cy+2}q-2 7 1.5 7" stroke="#b07f62" fill="none" stroke-width="1.1"/><path d="M45 ${cy+14}q5 ${3+(h>>6)%2} 10 0" stroke="${f?'#b3353f':'#8a4a42'}" stroke-width="${f?2.6:1.7}" fill="none" stroke-linecap="round"/>`;
+ if(a>=50) s+=`<path d="M${50-13} ${cy+9}q3 4 3 8M${50+13} ${cy+9}q-3 4-3 8M42 ${cy-14}q8-3 16 0" stroke="#a8795c" fill="none" stroke-width=".8"/>`;
+ /* hair and headwear */
+ if(baby){s+=`<path d="M46 ${cy-fh+1}q4-12 9-1" stroke="${hair}" stroke-width="3" fill="none"/>`}
+ else{
+  s+=`<path d="M${50-fw} ${cy-4}Q${50-fw-2} ${cy-fh-6} 50 ${cy-fh-5}Q${50+fw+2} ${cy-fh-6} ${50+fw} ${cy-4}Q${50+fw-5} ${cy-fh+7} 50 ${cy-fh+(f?5:7)}Q${50-fw+5} ${cy-fh+7} ${50-fw} ${cy-4}Z" fill="${hair}"/>`;
+  if(child){for(const d of [-1,1]) s+=`<circle cx="${50+d*18}" cy="${cy-fh+1}" r="7" fill="${hair}"/><circle cx="${50+d*18}" cy="${cy-fh+1}" r="2" fill="#b3353f"/>`}
+  else if(f){s+=`<ellipse cx="${50+((h>>8)%3-1)*7}" cy="${cy-fh-9}" rx="${11+rank}" ry="${9+rank}" fill="${hair}"/>`;
+   if(rank>0) s+=`<path d="M30 ${cy-fh-3}l15 3" stroke="#c6a15b" stroke-width="2"/><circle cx="30" cy="${cy-fh-3}" r="3" fill="#d9706a"/>`;
+   if(rank>1) s+=`<path d="M40 ${cy-fh-4}q10-13 20 0l-5-3-5-6-5 6Z" fill="#c6a15b"/><circle cx="50" cy="${cy-fh-8}" r="2" fill="#3f7d6c"/>`;}
+  else{ /* futou: Tang black cloth headwrap */
+   s+=`<path d="M${50-fw-1} ${cy-fh+9}Q${50-fw+1} ${cy-fh-8} 40 ${cy-fh-6}Q42 ${cy-fh-17} 52 ${cy-fh-16}Q63 ${cy-fh-15} 61 ${cy-fh-6}Q${50+fw-1} ${cy-fh-8} ${50+fw+1} ${cy-fh+9}Q50 ${cy-fh-3} ${50-fw-1} ${cy-fh+9}Z" fill="#242126"/>`;
+   if(rank>1) s+=`<path d="M${50-fw} ${cy-fh+3}l-13 6M${50+fw} ${cy-fh+3}l13 6" stroke="#242126" stroke-width="4" stroke-linecap="round"/>`;
+   if(a>=30) s+=`<path d="M43 ${cy+11}q7-4 14 0M46 ${cy+19}q4 ${a>=50?18:9} 8 0" stroke="${hair}" stroke-width="2" fill="none" stroke-linecap="round"/>`;}
+ }
+ const royal=['heir','prince','grandchild','emperor','consort','empress'].includes(K),top=cy-fh;
+ if(!f&&!baby&&K&&!['poor','peasant','farmer','artisan'].includes(K)) s+=`<path d="M38 74Q50 86 62 74" fill="none" stroke="${r2}" stroke-width="5"/>`;
+ if(!child&&!f&&K==='farmer') s+=`<path d="M14 ${top+9}L50 ${top-17}L86 ${top+9}Q50 ${top-1} 14 ${top+9}Z" fill="#c9aa62" stroke="#8d7338"/>`;
+ if(!child&&K==='poor') s+=`<path d="M${50-fw} ${top+8}Q50 ${top-12} ${50+fw} ${top+8}Q50 ${top} ${50-fw} ${top+8}Z" fill="#776a58"/>`;
+ if(K==='artisan'&&!baby) s+=`<path d="M38 78L40 100M62 78L60 100M34 92H66" stroke="#c9b28a" stroke-width="3"/>`;
+ if(royal&&!baby){s+=[[26,90],[74,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="#e2bd5a" stroke-width="1.5"/>`).join('');
+  if(f) s+=`<circle cx="50" cy="${cy-13}" r="1.8" fill="#c0283c"/><path d="M36 ${top-6}q14-20 28 0l-8-4-6-8-6 8Z" fill="#e2bd5a"/>`;
+  else if(K==='heir'||K==='emperor') s+=`<rect x="42" y="${top-19}" width="16" height="10" rx="2" fill="#e2bd5a"/><path d="M34 ${top-14}H66" stroke="#e2bd5a" stroke-width="2"/>`;
+  s=s.replace('/>','/>'+[13,87].map(x=>`<circle cx="${x}" cy="50" r="7" fill="#4b4550"/><path d="M${x-10} 82Q${x} 45 ${x+10} 82Z" fill="#6c6478"/>`).join(''));}
+ return s+'</svg>';
+}
+
+/* Environments */
+function roof(x,y,w,c='#3d5560'){return `<path d="M${x-14} ${y+4}Q${x+8} ${y} ${x+w*.18} ${y-26}L${x+w*.82} ${y-26}Q${x+w-8} ${y} ${x+w+14} ${y+4}Q${x+w/2} ${y-6} ${x-14} ${y+4}Z" fill="${c}"/><path d="M${x+w*.18} ${y-27}H${x+w*.82}" stroke="#2a3b43" stroke-width="5" stroke-linecap="round"/>`}
+function hall(x,y,w,h,wall,col,rc){let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${wall}"/>`;for(let i=0;i<=4;i++)s+=`<rect x="${x+i*(w-6)/4}" y="${y}" width="6" height="${h}" fill="${col}"/>`;s+=`<rect x="${x+w/2-13}" y="${y+h-32}" width="26" height="32" fill="#4a2e27"/><rect x="${x-8}" y="${y+h}" width="${w+16}" height="7" fill="#b9ad98"/>`;return s+roof(x,y,w,rc)}
+function tree(x,y,c,r=20){return `<path d="M${x} ${y}q-4-18 2-34" stroke="#6b4a37" stroke-width="5" fill="none"/>`+[[0,-44,1],[-16,-32,.75],[17,-34,.8]].map(([a,b,k])=>`<circle cx="${x+a}" cy="${y+b}" r="${r*k}" fill="${c}"/>`).join('')}
+function scene(kind){
+ const night=kind==='market';
+ const sky=night?['#2f3f5c','#c7786a']:kind==='palace'||kind==='gate'?['#9fc0cf','#f3dcc0']:['#bcd6d8','#f7ebd5'];
+ const id='sk'+kind;
+ let s=`<svg class="scene" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${kind} illustration"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="400" height="190" fill="url(#${id})"/><circle cx="325" cy="38" r="17" fill="#fff4d6"/>`;
+ s+=`<path d="M0 120Q50 45 92 96Q130 30 188 100Q240 52 285 105Q340 40 400 100V190H0Z" fill="#7fa39a" opacity=".55"/><path d="M0 135Q70 85 150 125Q230 90 300 130Q360 100 400 120V190H0Z" fill="#5d877a" opacity=".65"/><rect y="142" width="400" height="48" fill="${kind==='palace'||kind==='gate'?'#cdbfa6':'#b8bf8e'}"/>`;
+ if(kind==='village'){s+=hall(55,112,92,40,'#dcc39a','#8a6448','#8b7350')+hall(215,104,110,48,'#e4cfa9','#8a6448','#776348')+tree(180,160,'#6f9465')+tree(362,166,'#85a86e',18)}
+ else if(kind==='fields'){for(let i=0;i<7;i++)s+=`<path d="M${-60+i*75} 190L${150+i*18} 142" stroke="#8d8a4e" stroke-width="13"/><path d="M${-40+i*75} 190L${160+i*18} 142" stroke="#d6bd62" stroke-width="7"/>`;s+=hall(36,110,76,34,'#dcc39a','#8a6448','#8b7350')+tree(345,158,'#6f9465',22)}
+ else if(kind==='market'){for(const [x,c] of [[20,'#a83f45'],[145,'#3f7d6c'],[270,'#b88a3e']]){s+=hall(x,104,100,50,'#e8d5b4','#7b3b32')+`<path d="M${x+6} 122h88l-8 12h-72Z" fill="${c}"/>`}for(let x=18;x<400;x+=38)s+=`<path d="M${x} 62v10" stroke="#3a2a28"/><ellipse cx="${x}" cy="80" rx="8" ry="9" fill="#d94d3f"/><rect x="${x-4}" y="88" width="8" height="3" fill="#e8bd63"/>`;s+=`<path d="M0 62Q200 70 400 62" stroke="#3a2a28" fill="none"/>`}
+ else if(kind==='palace'){s+=`<rect x="45" y="142" width="310" height="20" fill="#e9e2d2"/><rect x="75" y="134" width="250" height="10" fill="#f3eee2"/>`+hall(92,88,216,46,'#f0e3c8','#9e2f32','#4d6a63')+roof(135,62,130,'#4d6a63')+`<rect x="150" y="62" width="100" height="14" fill="#9e2f32"/><path d="M180 190l10-56h20l10 56Z" fill="#b9575a"/>`+hall(-30,112,80,38,'#f0e3c8','#9e2f32')+hall(352,112,80,38,'#f0e3c8','#9e2f32')}
+ else if(kind==='gate'){s+=`<rect x="0" y="104" width="400" height="56" fill="#b29a7b"/><path d="M170 160v-30a30 30 0 0 1 60 0v30Z" fill="#453330"/>`+hall(130,70,140,34,'#e8d8bb','#8f2f30');for(let x=4;x<400;x+=22)if(x<115||x>275)s+=`<rect x="${x}" y="96" width="12" height="10" fill="#b29a7b"/>`;s+=`<path d="M60 100V52l34 9-34 10M340 100V52l-34 9 34 10" stroke="#5a3a2e" stroke-width="2" fill="#a83f45"/>`}
+ else if(kind==='study'){s=`<svg class="scene" viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" role="img" aria-label="study illustration"><rect width="400" height="190" fill="#e9dcc3"/><circle cx="286" cy="78" r="58" fill="#b8d0cc" stroke="#6e4332" stroke-width="10"/>`+tree(300,135,'#e2a1a6',17)+`<rect x="38" y="24" width="56" height="104" fill="#f8f1e1" stroke="#8a5a3f" stroke-width="3"/><path d="M50 104q20-60 30-28t-6-34" stroke="#3b3a38" stroke-width="2" fill="none"/><rect y="150" width="400" height="40" fill="#a9825e"/><rect x="100" y="126" width="180" height="12" rx="3" fill="#6e4332"/><path d="M118 138v34M262 138v34" stroke="#6e4332" stroke-width="10"/><path d="M135 126l55-7 3 7M206 126v-22M212 126v-28" stroke="#3a2a22" stroke-width="3" fill="#fbf7ec"/><ellipse cx="240" cy="123" rx="17" ry="4" fill="#2b2b2e"/>`}
+ else if(kind==='courtyard'){s+=`<rect x="0" y="126" width="400" height="30" fill="#efe6d3"/><path d="M0 126h400" stroke="#3d5560" stroke-width="8"/>`+hall(115,100,170,52,'#efe0c2','#8f3b33')+tree(58,170,'#6f9465',23)+tree(345,172,'#e2a1a6',21)}
+ else if(kind==='garden'||kind==='mansion'){if(kind==='mansion')s+=hall(20,104,150,46,'#efe0c2','#8f3b33')+hall(250,116,125,36,'#efe0c2','#8f3b33','#4d6a63');else s+=hall(235,108,100,36,'none','#8f3b33','#4d6a63');s+=`<ellipse cx="185" cy="172" rx="150" ry="19" fill="#86b3b0"/><path d="M105 172q60-34 120 0" stroke="#8f3b33" stroke-width="7" fill="none"/>`+[70,160,250].map(x=>`<ellipse cx="${x}" cy="178" rx="12" ry="3.5" fill="#557d58"/><circle cx="${x+3}" cy="174" r="3.5" fill="#e8969f"/>`).join('')+tree(30,166,'#e2a1a6')+tree(378,168,'#6f9465',22)}
+ return s+'</svg>';
+}
+ID.art={portrait,scene};
+})();
+
+</script>
+<script>
+/* Simulation: pure state changes, no DOM. All state is plain JSON. */
+(function(){
+const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,Math.round(v)));
+function rand(g){g.rng=(g.rng+0x6D2B79F5)|0;let t=Math.imul(g.rng^(g.rng>>>15),1|g.rng);t^=t+Math.imul(t^(t>>>7),61|t);return((t^(t>>>14))>>>0)/4294967296}
+const int=(g,a,b)=>a+Math.floor(rand(g)*(b-a+1));
+const pick=(g,a)=>a[int(g,0,a.length-1)];
+const rules=g=>ID.period(g.period).rules;
+const me=g=>g.people[g.current];
+const full=p=>p.family+' '+p.given;
+const TRAITS=['diligent','gentle','bold','clever','proud','generous','cautious','restless'];
+
+function person(g,o){
+ const R=rules(g), id='p'+(g.nextId++), gender=o.gender||(rand(g)<.5?'male':'female');
+ o=Object.fromEntries(Object.entries(o).filter(([,v])=>v!==undefined&&v!==''));
+ const p=Object.assign({id,gender,family:o.family||pick(g,R.surnames),given:o.given||pick(g,R[gender]),born:g.year-(o.age||0),age:0,alive:true,health:int(g,70,100),happy:int(g,55,85),smarts:int(g,20,75),status:20,trait:pick(g,TRAITS),seed:id+'-'+int(g,1,1e6),parents:[],spouse:null,children:[],job:null,edu:0,passed:false},o);
+ p.id=id;p.gender=gender;g.people[id]=p;return p;
+}
+function log(g,text){g.log.unshift({y:g.year,t:text});if(g.log.length>250)g.log.length=250}
+
+function newGame(o){
+ const R=ID.period(o.period).rules, bg=R.backgrounds[o.background];
+ const g={v:1,period:o.period,year:R.startYear,rng:(o.seed??Date.now())|0,nextId:1,people:{},archive:[],log:[],money:bg.wealth,debt:0,props:[],generation:1,pending:[],used:0,over:false,surname:'',started:Date.now()};
+ const family=bg.royal?'Li':o.family||pick(g,R.surnames);g.surname=family;
+ const dad=person(g,{gender:'male',family,age:int(g,22,38),status:bg.status,job:bg.job});
+ const mom=person(g,{gender:'female',age:int(g,18,32),status:bg.status});
+ dad.spouse=mom.id;mom.spouse=dad.id;
+ if(bg.royal){const k=bg.royal;dad.royal=k==='grandchild'?'prince':k==='collateral'?'collateral':'emperor';mom.royal=k==='collateral'?'collateral':'consort';dad.job=mom.job=null}
+ const c=person(g,{gender:bg.royal==='heir'?'male':o.gender,royal:bg.royal,favor:bg.royal?(bg.royal==='heir'?65:45):undefined,danger:bg.royal==='heir'?20:undefined,family,given:o.given||undefined,age:0,status:bg.status,place:o.place,parents:[dad.id,mom.id],background:o.background});
+ if(o.trait)c.trait=o.trait;
+ dad.children=[c.id];mom.children=[c.id];g.current=c.id;
+ const sib=int(g,0,2);for(let i=0;i<sib;i++){const s=person(g,{family,age:int(g,1,7),status:bg.status,parents:[dad.id,mom.id]});dad.children.push(s.id);mom.children.push(s.id)}
+ log(g,`${full(c)} was born in ${o.place} to ${full(dad)} and ${full(mom)}.`);
+ for(const i of dad.children)if(bg.royal)g.people[i].royal=bg.royal==='heir'&&i!==c.id?'prince':bg.royal;
+ tag(g);return g;
+}
+
+function apply(g,fx){
+ const p=me(g);
+ for(const k of ['health','happy','smarts','status','favor','danger']) if(fx[k]&&!(g.repeat&&k==='health'&&fx[k]<0)) {let d=fx[k];if(d>0&&['health','happy','smarts','status'].includes(k)&&p[k]>60){const x=d*(100-p[k])/40;d=Math.floor(x)+(rand(g)<x%1?1:0)}p[k]=clamp((p[k]||0)+d)}
+ for(const k of ['treasury','people','army','court']) if(fx[k]&&g.realm) g.realm[k]=clamp(g.realm[k]+fx[k]);
+ let out='';
+ if(fx.money&&!(g.repeat&&fx.money>0)){const d=fx.money>-1&&fx.money<0?Math.round(g.money*fx.money):fx.money;pay(g,-d)}
+ if(fx.gamble&&!g.repeat){const[c,w,o]=fx.gamble;pay(g,c);if(rand(g)<o){g.money+=w;out='The venture paid well.'}else out='The venture failed.'}
+ if(fx.gambleStatus){const[a,b,o]=fx.gambleStatus,d=rand(g)<o?a:b;p.status=clamp(p.status+d);out=d>0?'Your courage was rewarded.':'You have made a powerful enemy.'}
+ if(fx.gambleHealth){const[a,b,o]=fx.gambleHealth,d=rand(g)<o?a:b;p.health=clamp(p.health+d);out=d<0?'You were badly hurt.':'You came through unharmed.'}
+ return out;
+}
+/* Spending beyond cash becomes debt; income repays debt first. */
+function pay(g,n){ if(n<0&&g.debt>=5000&&-n>=g.debt)me(g).cleared=true; if(n>=0){const c=Math.min(g.money,n);g.money-=c;g.debt+=n-c}else{let inc=-n;const r=Math.min(g.debt,inc);g.debt-=r;g.money+=inc-r} g.money=Math.round(g.money);g.debt=Math.round(g.debt)}
+
+function finances(g){
+ const p=me(g),R=rules(g),L=[];
+ if(g.over) return L;
+ if(p.royal&&p.age>=16&&ROYAL[p.royal].pay) L.push(['Imperial allowance',ROYAL[p.royal].pay],['Household staff and ceremony',-Math.round(ROYAL[p.royal].pay*.6)]);
+ const nq=(p.consorts||[]).filter(i=>g.people[i]?.alive&&g.people[i].qie).length;if(nq)L.push([`Concubines’ upkeep (${nq})`,-4000*nq]);
+ const hs=(g.horses||[]).reduce((a,h)=>a+1500+Math.round(h.price*.03),0);if(hs)L.push(['Stables, grooms and feed',-hs]);
+ for(const x of g.funds||[])L.push([x.cause+' fund',-x.annual]);
+ if(p.job) L.push([R.jobs[p.job].name+' income',R.jobs[p.job].income]);
+ for(const x of g.props){const t=R.property.find(t=>t.id===x.id);if(t.yield)L.push([t.name+' yield',t.yield]);L.push([t.name+' upkeep',-t.upkeep])}
+ const alive=i=>g.people[i]?.alive;
+ const supported=!p.job&&((p.age<20&&p.parents.some(alive))||(p.age>=60&&p.children.some(i=>alive(i)&&g.people[i].age>=18)));
+ if(p.age>=16&&!supported){const earn=L.reduce((s,x)=>s+Math.max(0,x[1]),0);
+  L.push(['Food and clothing',-Math.round(Math.min(1200+p.status*30,Math.max(900,earn*.6)))]);const kids=p.children.filter(i=>g.people[i]?.alive&&g.people[i].age<16).length;if(kids)L.push([`Raising ${kids} child${kids>1?'ren':''}`,-Math.round(Math.min(700,Math.max(250,earn*.08)))*kids])}
+ if(g.debt>0)L.push(['Interest on debt',-Math.round(g.debt*.1)]);
+ return L;
+}
+
+const partners=(g,p)=>[...new Set([p.spouse,...(p.consorts||[]),...(p.past||[]),...p.children.flatMap(i=>g.people[i]?.parents||[]),...Object.values(g.people).filter(q=>q.spouse===p.id).map(q=>q.id)])].filter(i=>i&&i!==p.id&&g.people[i]);
+function hall(g){const p=me(g),at=new Map(),add=(i,d)=>{if(g.people[i]&&!at.has(i))at.set(i,d)},line=[[p.id,0]];
+ for(const [i,d] of line){add(i,d);for(const x of g.people[i]?.parents||[])if(d<20)line.push([x,d+1])}
+ for(const [i,d] of [...at]){const q=g.people[i];partners(g,q).forEach(x=>add(x,d));q.children.forEach(x=>add(x,d-1))}
+ return [...at].map(([i,d])=>({q:g.people[i],d})).filter(x=>!x.q.alive)}
+function memorial(g,id,k){const q=g.people[id];if(me(g).age<16)return 'Your elders decide until you are 16.';if(!hall(g).some(x=>x.q===q))return 'Not possible.';q.memorial=k;log(g,`${full(q)}: ${k==='hall'?'received into the family’s ancestral rites':'buried with a family memorial'}.`);return 'The family’s decision is recorded.'}
+function founder(g){let q=me(g);for(let n=0;n<40;n++){const ps=q.parents.map(i=>g.people[i]).filter(Boolean),x=ps.find(y=>full(y).startsWith(g.surname))||ps.find(y=>y.gender==='male')||ps[0];if(!x)break;q=x}return q}
+function grounds(g,q){const f=founder(g),r=[];
+ if(q===f)r.push('Founded the recorded family line');else if(partners(g,f).includes(q.id)&&q.children.length)r.push('Sustained the founding household');
+ if(q.passed)r.push('Distinguished in examinations or public service');if(q.royal==='emperor')r.push('Reigned as Emperor');
+ if(g.props.filter(x=>x.by===full(q)).length>=3)r.push('Expanded the family estate');if(q.cleared)r.push('Freed the family from serious debt');
+ if(q.widowed&&q.children.some(i=>i===g.current||(g.heads||[]).includes(i)))r.push('Raised a family head after being widowed');return r}
+function enshrine(g,id){const q=g.people[id];if(me(g).age<16)return 'Your elders decide until you are 16.';if(!q||q.alive||q.enshrined||!hall(g).some(x=>x.q===q))return 'Not possible.';const why=grounds(g,q);if(!why.length)return 'No recorded contribution supports enshrinement.';q.enshrined={year:g.year,why};log(g,`${full(q)} was enshrined in the family hall.`);return 'A tablet is set in the hall.'}
+function respects(g){if(g.rites===g.year)return 'You bow again in quiet remembrance.';g.rites=g.year;const p=me(g);p.happy=clamp(p.happy+3);p.status=clamp(p.status+1);log(g,'You offered incense to your forebears.');return 'You offer incense, food and wine, and bow.'}
+function die(g,p){const w=g.people[p.spouse];if(w)(w.past=w.past||[]).push(p.id);p.alive=false;p.died=g.year;if(p.spouse&&g.people[p.spouse])g.people[p.spouse].widowed=true}
+function mortality(g,p){const a=p.age;let q=a<1?.04:a<5?.015:a<40?.005:a<55?.012:a<65?.03:a<75?.08:a<85?.17:.32;q*=1+(70-p.health)/60;return a>105||p.health<=0||rand(g)<Math.max(.001,q)}
+
+function ageUp(g){ageYear(g);settle(g)}
+function ageYear(g){
+ const p=me(g); if(!p.alive||g.pending.length) return;
+ const net=finances(g).reduce((s,x)=>s+x[1],0);
+ g.year++;mature(g);g.used=0;g.done={};
+ let flow=net;const job=p.job&&rules(g).jobs[p.job];
+ if(job?.risk){const swing=Math.round(job.income*job.risk*(rand(g)*2-1));flow+=swing}
+ pay(g,-flow);
+ const limit=Math.max(6000,(job?.income||0)*2);
+ if(g.debt>limit){g.debt=limit;p.status=clamp(p.status-1);log(g,'Creditors settled your debts for less. Your standing suffered.')}
+ for(const q of Object.values(g.people)){
+  if(!q.alive) continue;
+  q.age++;
+  if(q.age>45) q.health=clamp(q.health-int(g,0,q.age>65?4:2));
+  else if(q.health<90) q.health=clamp(q.health+int(g,0,3));
+  if(q.id===p.id) continue;
+  if(mortality(g,q)){die(g,q);if(isKin(g,q))log(g,`${full(q)} (${relation(g,q)}) died at ${q.age}.`);continue}
+  relativeLife(g,q);
+ }
+ if(p.age===6) log(g,'You are old enough to begin lessons.');
+ /* births */
+ const s=p.spouse&&g.people[p.spouse];
+ if(s&&s.alive){const w=p.gender==='female'?p:s,m=w===p?s:p;
+  if(w.age>=17&&w.age<=42&&p.children.length<8&&rand(g)<.3){
+   const c=person(g,{family:m.family,age:0,status:p.status,parents:[p.id,s.id]});p.children.push(c.id);s.children.push(c.id);
+   log(g,`A ${c.gender==='male'?'son':'daughter'}, ${full(c)}, was born.`);
+   if(rand(g)<.015){die(g,w);log(g,w===p?'You died in childbirth.':`${full(w)} died in childbirth.`)}
+  }}
+ if(p.alive&&mortality(g,p)) die(g,p);
+ if(!p.alive){log(g,`${full(p)} died at ${p.age}.`);return}
+ for(const i of p.consorts||[]){const w=g.people[i];if(p.alive&&w?.alive&&w.age>=17&&w.age<=42&&rand(g)<.15){const c=person(g,{family:p.family,age:0,status:w.qie?p.status:80,parents:[p.id,w.id]});p.children.push(c.id);w.children.push(c.id);log(g,`${full(w)} bore you a ${c.gender==='male'?'son':'daughter'}, ${full(c)}.`)}}
+ royalYear(g);
+ const court=['heir','prince','grandchild','emperor'].includes(p.royal);
+ const pool=ID.events.filter(e=>(!court||e.court)&&e.when(p,g.year,g)&&g.lastEvent!==e.id);
+ if(pool.length&&rand(g)<.6){let r=rand(g)*pool.reduce((s,e)=>s+(e.w||1),0),e=pool[0];for(const x of pool){r-=x.w||1;if(r<=0){e=x;break}}g.pending.push(e.id);g.lastEvent=e.id}
+}
+/* NPCs study, take work, marry and have children on their own */
+function relativeLife(g,q){
+ const R=rules(g),p=me(g);
+ if(q.age===16&&!q.job){const bg=q.status>=55?(q.gender==='male'&&q.smarts>60?'official':null):q.gender==='male'?pick(g,['farmer','artisan','laborer','merchant']):null;q.job=bg;if(bg==='official')q.passed=true}
+ const related=p.children.includes(q.id)||isDesc(g,q,p);
+ const sibling=q.parents.some(i=>p.parents.includes(i));
+ if((related||sibling)&&!q.spouse&&!q.widowed&&q.age>=19&&rand(g)<.14){
+  const s=person(g,{gender:q.gender==='male'?'female':'male',age:clamp(q.age+int(g,-3,3),17,60),status:clamp(q.status+int(g,-10,10))});
+  s.spouse=q.id;q.spouse=s.id;log(g,`${full(q)} married ${full(s)}.`);
+ }
+ const s=q.spouse&&g.people[q.spouse];
+ if(related&&q.spouse&&s?.alive&&q.spouse!==p.id){const w=q.gender==='female'?q:s,m=w===q?s:q;
+  if(w.age>=17&&w.age<=40&&q.children.length<4&&rand(g)<.16){const c=person(g,{family:m.family,age:0,status:q.status,parents:[q.id,s.id]});q.children.push(c.id);s.children.push(c.id);log(g,`${full(q)} had a child, ${full(c)}.`)}}
+}
+function isDesc(g,q,a,d=0){return d<6&&q.parents.some(i=>i===a.id||(g.people[i]&&isDesc(g,g.people[i],a,d+1)))}
+function relation(g,q){
+ const p=me(g),f=q.gender==='female',w=(m,n)=>f?n:m;
+ if(q.id===p.id)return 'you';
+ if(p.spouse===q.id)return w('husband','wife');
+ if(p.parents.includes(q.id))return (p.adopted?'adoptive ':'')+w('father','mother');
+ if(p.children.includes(q.id))return w('son','daughter');
+ const dad=p.parents.map(i=>g.people[i]).find(x=>x?.gender==='male'),mum=p.parents.map(i=>g.people[i]).find(x=>x?.gender==='female'),shared=q.parents.filter(i=>p.parents.includes(i)).length;
+ if(shared)return (p.parents.length>1&&q.parents.length>1&&shared<2?'half-':'')+w('brother','sister');
+ if(f&&dad){if(dad.spouse===q.id)return 'legitimate mother';if((dad.consorts||[]).includes(q.id))return 'stepmother';if((dad.past||[]).includes(q.id))return 'father’s former wife'}
+ if(!f&&mum&&mum.spouse===q.id)return 'stepfather';
+ if(p.children.some(i=>q.parents.includes(i)))return w('grandson','granddaughter');
+ if(p.parents.some(i=>g.people[i]?.parents.includes(q.id)))return w('grandfather','grandmother');
+ if(isDesc(g,q,p))return 'descendant';
+ if(p.children.some(i=>g.people[i]?.spouse===q.id))return w('son-in-law','daughter-in-law');
+ return 'kin';
+}
+const isKin=(g,q)=>relation(g,q)!=='kin';
+
+/* Activities: two per year */
+const acts={
+ study:{name:'Study with books and teachers',art:'study',ok:(p,g)=>p.age>=6&&g.money>=household(g,p).cost,run:g=>{const p=me(g),h=household(g,p);p.edu++;p.studied=g.year;pay(g,h.cost);apply(g,{smarts:int(g,h.lo,h.hi),happy:-2});return h.cost?`Lessons cost the household ${h.cost}.`:'Your tutors drill you in the classics.'}},
+ labour:{name:'Work the fields and chores',art:'fields',ok:(p,g)=>p.age>=7&&['poor','farmer','peasant'].includes(cls(g,p)),run:g=>{apply(g,{money:int(g,500,1400),health:-2,status:1});return 'Your labour helps feed the family.'}},
+ borrow:{name:'Borrow books from a patron',art:'study',ok:(p,g)=>p.age>=10&&hard(g,p),run:g=>{const p=me(g);if(rand(g)<.4){p.edu++;apply(g,{smarts:int(g,3,6),status:2});return 'A local scholar lends you books and his time.'}return 'No one will lend to a child of your station.'}},
+ glean:{name:'Glean and gather fuel',art:'fields',ok:(p,g)=>p.age>=6&&p.age<16&&cls(g,p)==='peasant',run:g=>{apply(g,{money:300,health:-1,happy:-1});return 'You come home with grain ears and brushwood.'}},
+ silk:{name:'Tend silkworms and spin',art:'village',ok:(p,g)=>p.age>=8&&p.gender==='female'&&['peasant','farmer'].includes(cls(g,p)),run:g=>{apply(g,{money:600,smarts:1,status:1});return 'The women of the house teach you the silk work.'}},
+ craft:{name:'Learn the family craft',art:'market',ok:(p,g)=>p.age>=8&&cls(g,p)==='artisan',run:g=>{apply(g,{money:900,status:2,happy:-1});return 'Your hands grow skilled.'}},
+ caravan:{name:'Travel with a trading caravan · 2,000',art:'market',ok:(p,g)=>p.age>=12&&g.money>=2000&&cls(g,p)==='merchant',run:g=>apply(g,{gamble:[2000,5500,.55],smarts:2})},
+ poetry:{name:'Join a poetry gathering',art:'garden',ok:(p,g)=>p.age>=14&&['scholar','official','noble','declined','collateral'].includes(cls(g,p)),run:g=>{const p=me(g);apply(g,p.smarts>55?{status:4,happy:3}:{status:-2});return p.smarts>55?'Your verses are remembered.':'Your verses fall flat.'}},
+ audience:{name:'Attend the emperor’s audience',art:'palace',ok:p=>p.age>=6&&['heir','prince','grandchild'].includes(p.royal),run:g=>{const p=me(g);if(rand(g)<p.smarts/110){apply(g,{favor:int(g,8,14),danger:3});return 'The emperor praises your bearing.'}apply(g,{favor:-5});return 'A lapse in etiquette is noticed.'}},
+ govern:{name:'Assist in matters of state',art:'gate',ok:p=>p.age>=12&&['heir','emperor'].includes(p.royal),run:g=>{apply(g,{smarts:3,favor:4,danger:int(g,-8,6),happy:-4});return 'Memorials, ministers and careful words fill the season.'}},
+ polo:{name:'Play polo at court',art:'fields',ok:p=>p.age>=12&&['heir','prince','grandchild'].includes(p.royal),run:g=>{apply(g,{happy:8,favor:3,health:rand(g)<.12?-10:4});return 'The ponies thunder across the ground.'}},
+ upbringing:{name:'Learn your household’s work and manners',art:'courtyard',ok:p=>p.age>=6&&p.age<20,run:g=>training(g)},
+ play:{name:'Enjoy leisure',art:'garden',ok:p=>p.age>=3,run:g=>{apply(g,{happy:int(g,5,10),health:2});return 'A pleasant season of games and music.'}},
+ exercise:{name:'Ride and practice archery',art:'fields',ok:p=>p.age>=10,run:g=>{apply(g,{health:int(g,3,7)});return 'You grow stronger.'}},
+ visit:{name:'Visit relatives',art:'courtyard',ok:p=>p.age>=5,run:g=>{apply(g,{happy:5,status:1});return 'Old ties are renewed.'}},
+ banquet:{name:'Host a banquet · 3,000',art:'mansion',ok:(p,g)=>p.age>=18&&g.money>=3000,run:g=>{apply(g,{money:-3000,status:int(g,3,6),happy:5});return 'Your guests speak well of you.'}},
+ doctor:{name:'See a physician · 1,000',art:'village',ok:(p,g)=>g.money>=1000,run:g=>{apply(g,{money:-1000,health:int(g,6,14)});return 'The prescription helps.'}},
+};
+/* Tang examinations: prefecture test, journey, capital examination, Personnel selection */
+const trade=(g,p)=>['merchant','artisan'].includes(p.job)||['merchant','artisan'].includes(p.background)||p.parents.some(i=>['merchant','artisan'].includes(g.people[i]?.job));
+const fare=p=>/Chang/.test(p.place||'')?500:2500;
+const ROYAL={heir:{title:['Crown Prince','Crown Prince'],home:'Eastern Palace',art:'palace',care:'Tutors, household officials and guards attend you.',duty:'State rites, lessons in government and constant scrutiny.',pay:60000},
+ prince:{title:['Imperial Prince','Imperial Princess'],home:'Inner palace, later your own mansion',art:'mansion',care:'Nurses, tutors and palace servants attend you.',duty:'Court ceremonies and etiquette. Favour can be won or lost.',pay:30000},
+ grandchild:{title:['Commandery Prince','County Princess'],home:'A prince’s mansion',art:'mansion',care:'A household steward and servants attend you.',duty:'Family rites and audiences on festival days.',pay:15000},
+ collateral:{title:['Imperial clansman','Imperial clanswoman'],home:'A modest clan residence',art:'courtyard',care:'One or two servants.',duty:'You carry the surname, but must largely make your own way.',pay:4000},
+ emperor:{title:['Emperor','Emperor'],home:'The palace',art:'palace',care:'The whole court attends you.',duty:'The realm is yours to govern.',pay:200000},consort:{title:['Consort','Consort'],home:'Inner palace',art:'palace',care:'Palace women attend you.',duty:'The inner court.',pay:0}};
+const COMMON={peasant:['A tenant’s mud-walled hut','village','No servants. Everyone works rented land.','Glean, tend silkworms or animals, and help meet the rent.',200,1,3],
+ gentry:['A lettered official’s residence','study','A steward, servants and a tutor.','Classics, brushwork, ritual and calls on your father’s colleagues.',900,5,9],
+ landowner:['A farm estate with tenants','fields','Tenants, field hands and servants.','Learn the estate: fields, water and rents.',500,3,6],poor:['A rented thatched room','village','No servants. Children work.','Fetch water, gather fuel and hire out by the day.',500,1,3],
+ farmer:['A rammed-earth farmhouse','fields','No servants. The whole family works the land.','Sowing, weeding, harvest and the grain tax.',800,2,4],
+ artisan:['Rooms behind the workshop','market','An apprentice or two.','Learn the family craft. Barred from the examinations.',800,2,4],
+ merchant:['A house by the market','market','A few hired servants.','Keep accounts and travel. Money, little rank; no examinations.',1500,3,6],
+ military:['A garrison household','village','A groom, perhaps.','Drill, riding and service.',800,2,5],
+ scholar:['A quiet courtyard with books','study','A servant; your elders teach you.','Study, and keep up the family’s name.',300,5,8],
+ official:['An official’s courtyard','courtyard','Servants and a family tutor.','Manners, calls on patrons and examinations.',1000,4,8],
+ noble:['A great clan compound','mansion','Many servants and private tutors.','Clan rites and advantageous alliances.',0,4,8],
+ declined:['A worn old compound','courtyard','One loyal old servant.','Restore a fading name.',600,4,7]};
+const cls=(g,p,d=0)=>p.royal||p.background||(d<3&&p.parents.map(i=>g.people[i]).filter(Boolean).map(q=>q.royal?null:cls(g,q,d+1)).find(Boolean))||(COMMON[p.job]?p.job:p.job==='teacher'?'scholar':p.status>=75?'noble':p.status>=55?'official':p.status>=30?'scholar':'farmer');
+function married(g){const p=me(g);if(p.gender!=='female'||!['prince','grandchild'].includes(p.royal))return null;const h=g.people[p.spouse]||(p.past||[]).map(i=>g.people[i]).filter(q=>q&&!q.alive).at(-1);return h?{h,widow:!h.alive}:null}
+function wed_life(g,k){const m=married(g),p=me(g);if(!m||!p.alive||!['husband','inlaws','court'].includes(k)||(k==='husband'&&m.widow))return 'Not possible.';const b=p.bond=p.bond||{husband:50,inlaws:40,court:60,at:{}};if(b.at[k]===g.year)return 'You spend the time gladly; the tie is already warm this year.';b.at[k]=g.year;b[k]=Math.min(100,b[k]+Math.max(1,Math.round((100-b[k])/8)));p.happy=clamp(p.happy+2);const t={husband:'You and your husband pass an unhurried day together.',inlaws:'You call on your husband’s elders with gifts.',court:'You return to the palace to see your own kin.'}[k];log(g,t);return t}
+const COLLECT=[['Painting',3000],['Calligraphy scroll',5000],['Manuscript',12000],['Qin zither',20000],['Jade carving',80000],['Antique bronze',400000]],GATHER=[['Small poetry gathering',1500,2],['Garden banquet with musicians',20000,4],['Grand feast for distinguished guests',250000,6]],CAUSES=['Food relief','Medicine for the sick','Widows and orphans','Poor students and schools','Temple almshouse','Bridges, roads and wells'];
+const note_=(g,what,amt)=>{(g.ledger=g.ledger||[]).push({y:g.year,what,amt});log(g,`${what}: ${amt.toLocaleString()} cash.`)};
+function life(g,k,i,amt){const p=me(g);if(!p.alive||p.age<16)return 'You must be 16.';
+ if(k==='sell'){const n=(g.items||[]).findIndex(x=>x.id===i);if(n<0)return 'Not found.';const v=Math.round(g.items[n].price*.6);pay(g,-v);note_(g,'Sold '+g.items[n].name,v);g.items.splice(n,1);return 'Sold.'}
+ if(k==='end'){g.funds=(g.funds||[]).filter(x=>x.id!==i);return 'The fund is closed. Money already given stays given.'}
+ const cost=k==='collect'?COLLECT[i]?.[1]:k==='gather'?GATHER[i]?.[1]:amt;if(!Number.isInteger(cost)||cost<100)return 'Enter at least 100.';if(g.money<cost)return `You are ${(cost-g.money).toLocaleString()} cash short.`;g.money-=cost;
+ if(k==='collect'){const q=int(g,40,99),name=`${pick(g,['Autumn','Cloud','Pine','Moonlit','River'])} ${COLLECT[i][0]}`;(g.items=g.items||[]).push({id:g.nextId++,name,price:cost,quality:q,year:g.year,by:full(p)});note_(g,'Acquired '+name,cost);return `${name}, quality ${q}, joins the collection.`}
+ if(k==='gather'){note_(g,GATHER[i][0],cost);if(p.hosted!==g.year){p.hosted=g.year;p.happy=clamp(p.happy+GATHER[i][2])}return 'Your guests leave content.'}
+ const cause=CAUSES[i];if(k==='fund'){(g.funds=g.funds||[]).push({id:g.nextId++,cause,annual:Math.round(cost/10),since:g.year,given:cost});note_(g,'Endowed fund: '+cause,cost)}else note_(g,'Gift: '+cause,cost);
+ p.donated=(p.donated||0)+cost;if(p.gave!==g.year&&cost>=10000){p.gave=g.year;p.status=clamp(p.status+(cost>=100000?3:1))}return 'The gift is delivered and recorded.'}
+function household(g,p){if(p.royal==='prince'&&p.id===g.current&&married(g)){const r=ROYAL[p.royal];return{k:p.royal,title:'Princess',home:'Your own princess’s residence',art:r.art,care:r.care,duty:'Manage your residence, and keep faith with both families.',cost:0,lo:r.lo||4,hi:r.hi||8}}const k=cls(g,p),r=ROYAL[k];if(r)return{k,title:r.title[p.gender==='male'?0:1],home:r.home,art:r.art,care:r.care,duty:r.duty,cost:0,lo:k==='heir'?6:4,hi:k==='heir'?9:8};
+ const c=COMMON[k]||COMMON.farmer;return{k,title:'',home:c[0],art:c[1],care:c[2],duty:c[3],cost:c[4],lo:c[5],hi:c[6]}}
+const hard=(g,p)=>['poor','farmer','artisan'].includes(cls(g,p));
+function tag(g){for(const p of Object.values(g.people))p.look=p.empress?'empress':p.rank!=null?(p.rank<4?'consort':'noble'):cls(g,p)}
+function royalYear(g){const p=me(g);
+ for(const c of Object.values(g.people))if(!c.royal&&!c.adopted){const f=c.parents.map(i=>g.people[i]).find(x=>x?.gender==='male'&&x.royal);if(f)c.royal={emperor:'prince',heir:'grandchild',prince:'grandchild'}[f.royal]||'collateral'}
+ const dad=p.parents.map(i=>g.people[i]).find(x=>x?.royal==='emperor');
+ if(p.alive&&p.royal==='heir'){if(dad&&!dad.alive){}
+  else if((p.danger||0)>=60&&rand(g)<.4){p.royal='prince';p.status=clamp(p.status-20);p.danger=30;log(g,'You were deposed as heir.')}
+  else p.danger=clamp((p.danger||0)+int(g,-4,5))}
+ else if(p.alive&&p.royal==='prince'&&p.gender==='male'&&dad?.alive&&eligible(p,dad)&&p.favor>=92&&!Object.values(g.people).some(x=>x.alive&&x.royal==='heir')&&rand(g)<.02){p.royal='heir';p.danger=20;log(g,'The emperor names you Crown Prince.')}
+ for(const c of Object.values(g.people)){const f=c.gender==='female';if(c.royal==='emperor'&&c.spouse&&g.people[c.spouse])g.people[c.spouse].empress=true;
+  if(['prince','grandchild'].includes(c.royal)&&!c.fief&&c.age>=(f?15:20))c.fief=(f?'Princess of ':'Prince of ')+(f?FIEF:WARD)[hash2(c.id)%8]}
+ if(p.alive&&!p.adult&&p.age===(p.gender==='female'?15:20)){p.adult=true;g.pending.push(p.gender==='female'?'hairpin':'capping')}
+ if(p.royal==='emperor'&&p.alive){const r=g.realm=g.realm||{treasury:55,people:55,army:55,court:55};r.treasury=clamp(r.treasury+(r.people>50?3:-4));r.army=clamp(r.army-2);r.people=clamp(r.people-(r.treasury<20?6:1));
+  if(Math.min(r.people,r.army,r.court)<30)g.pending.push('crisis')}
+ tag(g)}
+const hash2=t=>[...t].reduce((a,c)=>a+c.charCodeAt(0),0);
+function examInfo(g){const p=me(g);return [['Not a prince or princess of the court',!['heir','prince','grandchild','emperor'].includes(p.royal)],['Male candidate (Tang law and custom)',p.gender==='male'],['Aged 16 or older',p.age>=16],['Studied the classics 4 times ('+Math.min(p.edu,4)+'/4)',p.edu>=4],['Not of a merchant or artisan household',!trade(g,p)]]}
+function examStep(g,k){const p=me(g);if(g.used>=cap(g)||!p.alive||g.pending.length)return 'No time left this year. Advance a year.';
+ if(!p.passed&&!examInfo(g).every(x=>x[1]))return 'You are not yet eligible.';
+ const roll=x=>rand(g)<Math.max(.02,Math.min(.9,x));let out;
+ if(k==='local'){if(p.passed||p.recommended)return 'Not needed.';if(p.triedLocal===g.year)return 'The prefecture tests once a year.';p.triedLocal=g.year;
+  if(roll((p.smarts-35)/55+p.status/400)){p.recommended=g.year;out='The prefecture sends you to the capital as a candidate.'}else out='The prefect does not send you forward this year.'}
+ else if(k==='mingjing'||k==='jinshi'){if(p.passed||!p.recommended)return 'Win the prefecture’s recommendation first.';if(g.money<fare(p))return 'You cannot afford the journey.';
+  pay(g,fare(p));delete p.recommended;const j=k==='jinshi';
+  if(roll(j?(p.smarts-70)/90+p.status/600:(p.smarts-50)/70+p.status/800)){p.passed=true;p.degree=j?'Jinshi':'Mingjing';p.status=clamp(p.status+(j?20:10));out='You passed the '+p.degree+' examination.'}
+  else{p.happy=clamp(p.happy-8);out='Your name is not on the list. You may try again another year.'}}
+ else{if(!p.degree||p.selected)return 'Not needed.';if(p.triedSelect===g.year)return 'The selection is held once a year.';p.triedSelect=g.year;
+  if(roll((p.smarts-30)/90+p.status/250)){p.selected=true;out='The Ministry of Personnel finds you fit for office.'}else out='You were not selected for office this year.'}
+ g.used++;log(g,out);return out}
+/* Tang adoption: a same-surname kinsman of the next generation, or a foundling of three or under */
+function adoptBlock(g){const p=me(g);if(p.age<25)return 'From age 25';
+ if(p.gender==='female'&&!p.widowed&&!p.spouse)return 'In this game, a woman adopts as a wife or widow';
+ if(p.children.some(i=>g.people[i]?.alive&&g.people[i].gender==='male'))return 'You already have a living son';return null}
+const nephews=g=>{const p=me(g);return Object.values(g.people).filter(c=>c.alive&&c.gender==='male'&&c.family===g.surname&&c.age<16&&!c.adopted&&c.parents.some(i=>{const b=g.people[i];return b&&b.id!==p.id&&b.gender==='male'&&b.parents.some(x=>p.parents.includes(x))}))};
+function adopt(g,id){const p=me(g),why=adoptBlock(g);if(why)return why;if(g.used>=cap(g)||!p.alive)return 'No time left this year.';
+ const sp=p.spouse&&g.people[p.spouse]?.alive?p.spouse:null,parents=sp?[p.id,sp]:[p.id];let c,from='unknown parents';
+ if(id==='foundling'){c=person(g,{family:g.surname,gender:'male',age:int(g,0,3),status:p.status,parents})}
+ else{c=nephews(g).find(x=>x.id===id);if(!c)return 'That child is not available.';
+  from=c.parents.map(i=>g.people[i]).filter(Boolean).map(full).join(' and ');
+  for(const i of c.parents){const b=g.people[i];if(b)b.children=b.children.filter(x=>x!==c.id)}c.parents=parents}
+ c.adopted={year:g.year,from};for(const i of parents)g.people[i].children.push(c.id);
+ g.used++;log(g,`You adopted ${full(c)}, born to ${from}, as your son and heir.`);return `${c.given} is now your son and may inherit.`}
+const cap=()=>Infinity;
+const WARD=['Shou','Zhong','Qi','Ying','Yong','Sheng','Yi','Feng'],FIEF=['Xianyi','Tangchang','Changle','Yongmu','Gaodu','Linhuai','Shouchun','Huaiyang'];
+const titleOf=p=>p.royal==='emperor'?(p.gender==='male'?'Emperor':'Empress Dowager'):p.royal==='heir'?'Crown Prince':p.empress?'Empress':p.rank!=null?RANKS[p.rank][0]:p.fief||p.office||'';
+const sons=g=>me(g).children.map(i=>g.people[i]).filter(c=>c?.alive&&c.gender==='male');
+const THRONE=[[712,'Xuanzong (Li Longji)'],[756,'Suzong (Li Heng)'],[762,'Daizong (Li Yu)'],[779,'Dezong (Li Kuo)'],[805,'Shunzong (Li Song)'],[805,'Xianzong (Li Chun)'],[820,'Muzong (Li Heng)'],[824,'Jingzong (Li Zhan)'],[827,'Wenzong (Li Ang)'],[840,'Wuzong (Li Yan)'],[846,'Xuanzong (Li Chen)'],[859,'Yizong (Li Cui)'],[873,'Xizong (Li Xuan)'],[888,'Zhaozong (Li Ye)'],[904,'Emperor Ai (Li Zhu)']];
+/* One rule for designation and succession. adopted.imperial records formal adoption into the imperial line. */
+const NAMES=[['永','Yǒng','lasting'],['景','Jǐng','bright'],['承','Chéng','inheriting'],['昭','Zhāo','radiant'],['弘','Hóng','broad'],['嘉','Jiā','auspicious']],ENDS=[['寧','níng','peace'],['熙','xī','flourishing'],['泰','tài','security'],['豐','fēng','abundance'],['和','hé','harmony']];
+function nameReigns(g){const L=g.reigns||[];for(const r of L){const q=g.people[r.id],live=r===L.at(-1)&&q?.alive;
+  if(r.chosen||(live&&r.id===g.current)||!(r.era==='Unnamed reign'||(live&&!r.era)))continue;
+  const used=L.map(x=>x.era||'').join(' '),all=NAMES.flatMap(a=>ENDS.map(b=>[a,b])),free=all.filter(([a,b])=>!used.includes(a[0]+b[0])),[a,b]=pick(g,free.length?free:all);
+  Object.assign(r,{era:a[0]+b[0]+' '+a[1]+b[1],meaning:a[2]+' '+b[2],chosen:true});log(g,`${r.name} proclaims the reign name ${r.era} (“${r.meaning}”).`)}}
+function legit(c){return !!c&&c.alive&&c.gender==='male'&&!c.disqualified&&(!c.adopted||c.adopted.imperial===true)}
+function eligible(c,emp){return legit(c)&&!!emp&&c.parents.includes(emp.id)}
+const order=(a,b)=>a.born-b.born||+a.id.slice(1)- +b.id.slice(1);
+function successor(g,emp){
+ const sons=emp.children.map(i=>g.people[i]).filter(c=>eligible(c,emp)).sort(order);
+ if(sons.length)return sons.find(c=>c.royal==='heir')||sons[0];
+ /* Other claimants must share a male-line ancestor. Mothers' and consorts' kin never qualify. */
+ const rec=i=>g.people[i]||(a=>a&&{parents:a[4],gender:a[5]})(g.archive.find(r=>r[0]===i));
+ const line=i=>{const out=[];while(i&&!out.includes(i)){out.push(i);i=(rec(i)?.parents||[]).find(x=>rec(x)?.gender==='male')}return out};
+ const own=line(emp.id),near=c=>{const l=line(c.id),up=own.findIndex(x=>l.includes(x));return up<0?null:[up,l.indexOf(own[up])]};
+ return Object.values(g.people).filter(c=>c.id!==emp.id&&legit(c)).map(c=>({c,n:near(c)})).filter(x=>x.n).sort((a,b)=>a.n[0]-b.n[0]||a.n[1]-b.n[1]||order(a.c,b.c))[0]?.c||null}
+/* Decides who reigns. Independent of which character the player controls. */
+function settle(g){
+ const list=Object.values(g.people),live=list.find(q=>q.alive&&q.royal==='emperor'&&q.gender==='male');
+ if(live){g.throne=live.id;delete g.vacancy;nameReigns(g);return}
+ const old=g.people[g.throne]||list.filter(q=>!q.alive&&q.royal==='emperor').sort((a,b)=>b.died-a.died)[0];
+ if(!old||old.alive||g.vacancy===old.id)return;
+ const h=successor(g,old),note=(title,text,q)=>(g.news=g.news||[]).push({id:(g.news.at(-1)?.id||0)+1,y:g.year,age:me(g).age,kind:'imperial',title,text,seen:false,who:{seed:q.seed,gender:q.gender,age:q.age,status:q.status,look:q.look,given:q.given}});
+ g.pending=g.pending.filter(x=>!['mourn','reign','accede','crisis'].includes(x));
+ if(!h){g.vacancy=old.id;const t=`${full(old)} is dead and no legitimate successor exists. The throne is vacant.`;log(g,t);note('Succession crisis',t,old);return}
+ const designated=h.royal==='heir';
+ for(const q of list)if(q.royal==='heir'&&q!==h)q.royal='prince';
+ const L=g.reigns=g.reigns||[];
+ if(!L.length)L.push({id:old.id,name:full(old),era:rules(g).era(g.year).split(' ')[0],start:712,born:old.born,fictional:true});
+ const last=L.at(-1);Object.assign(last,{end:old.died||g.year,deathAge:(old.died||g.year)-old.born,next:full(h)});
+ const mine=h.id===g.current;
+ L.push({id:h.id,name:full(h),era:mine?null:'Unnamed reign',start:g.year,age:h.age,prev:last.name,fictional:true});
+ h.royal='emperor';h.status=100;delete h.fief;g.throne=h.id;delete g.vacancy;
+ const w=g.people[h.spouse];if(w)w.empress=true;
+ for(const c of h.children.map(i=>g.people[i]).filter(Boolean)){c.royal='prince';delete c.fief}
+ g.realm=g.realm||{treasury:55,people:55,army:55,court:55};
+ if(!designated){g.realm.court=clamp(g.realm.court-25);log(g,'No heir had been invested. Ministers dispute the succession.')}
+ log(g,`${full(h)} succeeds to the throne.`);
+ if(mine)g.pending.push('mourn','reign','accede');else{nameReigns(g);const r=L.at(-1);note('A new Emperor ascends',`${full(old)} is dead. ${full(h)} now reigns. Reign name: ${r.era}, meaning “${r.meaning}”.`,h)}
+ tag(g)}
+/* Repairs names damaged by the old charity code, using the donation ledger. */
+function repair(g){
+ const gifts=(g.ledger||[]).filter(x=>/^(Gift|Endowed fund):/.test(x.what)).map(x=>x.amt),map=new Map();
+ const scan=(name,p)=>{const m=/^(.*?\D)(\d{3,})$/.exec(name||'');if(!m)return;
+  for(let i=0;i<gifts.length;i++){let t='';for(let j=i;j<gifts.length&&t.length<m[2].length;j++){t+=gifts[j];
+   if(t===m[2]){const run=gifts.slice(i,j+1);let d='';for(const a of run){d+=a;map.set(m[1].split(' ').pop()+d,m[1].split(' ').pop())}
+    if(p&&!p.donated)p.donated=run.reduce((x,y)=>x+y,0);return}}}
+  if(!g.unrepaired?.includes(name)){(g.unrepaired=g.unrepaired||[]).push(name);log(g,`Could not safely repair the name ${name}.`)}};
+ for(const p of Object.values(g.people))scan(p.given,p);
+ for(const r of g.archive||[])scan(r[1]);
+ if(!map.size)return;
+ const keys=[...map.keys()].sort((a,b)=>b.length-a.length);
+ const clean=v=>{if(typeof v==='string'){for(const k of keys)v=v.split(k).join(map.get(k));return v}
+  if(v&&typeof v==='object')for(const k in v)v[k]=clean(v[k]);return v};
+ clean(g)}
+/* Explicit imperial-line adoption, only for an adopted child with recorded birth parents. */
+function incorporate(g,id){const p=me(g),c=sons(g).find(x=>x.id===id);if(p.royal!=='emperor'||!c?.adopted||c.adopted.imperial||c.adopted.from==='unknown parents'||g.pending.length)return;
+ c.adopted.imperial=true;c.royal='prince';log(g,`${full(c)} is formally entered into the imperial line as a son and successor.`);tag(g)}
+/* Upbringing differs by household. Gameplay simplification of broad class and gender patterns. */
+const UP={royal:['court etiquette and the classics','court etiquette, music and writing',{smarts:3,favor:2}],
+noble:['clan ritual and calligraphy','clan ritual, calligraphy and music',{smarts:2,status:2}],
+official:['brushwork and how to call on patrons','letters and the running of a large household',{smarts:3,status:1}],
+gentry:['the classics under a house tutor','reading, weaving and household accounts',{smarts:4}],
+scholar:['recitation from primers and the classics','primers, needlework and filial conduct',{smarts:4,happy:-1}],
+declined:['old family texts and keeping up appearances','family texts and mending fine cloth',{smarts:2,status:1}],
+landowner:['rents, water rights and field accounts','storehouse accounts and silk work',{smarts:2,money:600}],
+merchant:['weights, sums and market accounts','sums, accounts and shopfront work',{smarts:2,money:700}],
+artisan:['your father’s tools and methods','finishing work in the family workshop',{money:800,health:-1}],
+military:['riding and archery drill','household management in a garrison family',{health:3}],
+farmer:['ploughing and harvest','silkworms, spinning and weaving',{money:500,health:1}],
+peasant:['tenant fieldwork and fuel gathering','spinning, gleaning and minding the young',{money:300,health:1,happy:-1}],
+poor:['hired day work','washing and sewing for hire',{money:400,health:-2}]};
+const kind=(g,p)=>p.royal?'royal':UP[cls(g,p)]?cls(g,p):'farmer';
+function training(g){const p=me(g),u=UP[kind(g,p)];p.train=(p.train||0)+1;apply(g,u[2]);return `You practise ${u[p.gender==='female'?1:0]}.`}
+const RITE={royal:[0,'Court ritual officers lead a formal rite prescribed for your rank.'],high:[8000,'Invited guests watch a classically modelled rite in the family hall.'],plain:[800,'Your family marks the day quietly before the ancestors.']};
+const tier=(g,p)=>p.royal?'royal':['noble','official','gentry'].includes(cls(g,p))?'high':'plain';
+function elder(g,p){const f=p.gender==='female',a=p.parents.map(i=>g.people[i]).filter(q=>q?.alive).sort((x,y)=>(y.gender===p.gender)-(x.gender===p.gender))[0];return a?`Your ${relation(g,a)}, ${full(a)}, ${f?'pins up your hair':'sets the cap on your head'}.`:'With no parent living, you take up adult dress before the family tablets.'}
+const riteCost=g=>RITE[tier(g,me(g))][0];
+function riteText(g){const p=me(g),f=p.gender==='female';return `${RITE[tier(g,p)][1]} ${elder(g,p)} ${f?'A hairpin marks you as ready to be betrothed.':'You leave a child’s hairstyle for an adult headwrap.'}`}
+function rite(g,full_){const p=me(g),t=tier(g,p),cost=full_?RITE[t][0]:0,skilled=(p.train||0)>=3,u=UP[kind(g,p)][p.gender==='female'?1:0];
+ pay(g,cost);apply(g,{status:(full_?(t==='plain'?2:4):1)+(skilled?3:0),happy:full_?4:1});
+ p.rite={y:g.year,form:full_?'Family rite':'Simple observance',text:riteText(g)+(skilled?` Elders praise your training in ${u}.`:'')};
+ (g.news=g.news||[]).push({id:(g.news.at(-1)?.id||0)+1,y:g.year,age:p.age,kind:'joy',title:p.gender==='female'?'Your hairpin ceremony':'Your capping ceremony',text:p.rite.text,seen:false,who:{seed:p.seed,gender:p.gender,age:p.age,status:p.status,look:p.look,given:p.given,id:p.id}})}
+function upgrade(g){repair(g);const N=g.news||[];if(new Set(N.map(n=>n.id)).size<N.length)N.forEach((n,i)=>n.id=i+1);settle(g);return g}
+function reign(g){if(g.vacancy)return {id:null,name:'Throne vacant (succession crisis)',start:g.year,era:null};const own=(g.reigns||[]).at(-1);if(own&&g.people[own.id]?.alive)return own;
+ const q=Object.values(g.people).find(x=>x.alive&&x.royal==='emperor'),h=THRONE.filter(x=>x[0]<=g.year).at(-1)||THRONE[0],base=rules(g).era(g.year).split(' · ')[0];
+ return {id:q?.id,name:q?full(q):h[1],start:q?(own?own.start:712):h[0],era:q&&q.id===g.current?null:base,fictional:!!q}}
+function eraLabel(g){const r=reign(g);return r.chosen?`${r.era} ${g.year-r.start+1} · ${g.year} CE`:rules(g).era(g.year)}
+function newReign(g){const p=me(g),L=g.reigns=g.reigns||[];let last=L.at(-1);if(last?.id===p.id)return;
+ if(!last){const d=p.parents.map(i=>g.people[i]).find(x=>x?.royal==='emperor');if(d){last={id:d.id,name:full(d),era:rules(g).era(g.year).split(' ')[0],start:712,born:d.born,fictional:true};L.push(last)}}
+ if(last){last.end=g.year;const d=g.people[last.id];if(d?.died)last.deathAge=d.died-d.born;last.next=full(p)}
+ L.push({id:p.id,name:full(p),era:null,start:g.year,age:p.age,prev:last?.name,fictional:true})}
+function nameReign(g,v){const r=(g.reigns||[]).at(-1);v=(v||'').trim();if(!r||r.chosen||r.id!==g.current)return 'Not possible now.';if(!v)return 'Enter a reign name.';if(v.length>24)return 'Use 24 characters or fewer.';
+ if(g.reigns.some(x=>x!==r&&x.era?.toLowerCase()===v.toLowerCase()))return 'An earlier reign already used that name.';
+ r.era=v;r.chosen=true;if(g.pending[0]==='reign')g.pending.shift();log(g,`The reign of ${v} begins.`);return ''}
+function enthrone(g){newReign(g);const p=me(g);p.royal='emperor';p.status=100;delete p.fief;g.realm=g.realm||{treasury:55,people:55,army:55,court:55};
+ for(const c of p.children.map(i=>g.people[i]).filter(Boolean))if(c.royal!=='heir'){c.royal='prince';delete c.fief}
+ g.pending=(g.reigns.at(-1).chosen?[]:['mourn','reign','accede']);log(g,`${full(p)} succeeds to the throne.`)}
+function designate(g,id){const p=me(g),c=sons(g).find(x=>x.id===id);if(p.royal!=='emperor'||!c||c.royal==='heir'||g.pending.length||!eligible(c,p))return;
+ const old=sons(g).find(x=>x.royal==='heir');if(old){old.royal='prince';g.realm.court=clamp(g.realm.court-20);log(g,`${full(old)} is removed as Crown Prince.`)}
+ else if(sons(g).some(x=>x.age>c.age))g.realm.court=clamp(g.realm.court-8);
+ c.royal='heir';delete c.fief;c.status=95;tag(g);g.pending.push('invest');log(g,`${full(c)} is designated Crown Prince.`)}
+const RANKS=[['Noble Consort (Guifei)',1],['Pure Consort (Shufei)',1],['Virtuous Consort (Defei)',1],['Worthy Consort (Xianfei)',1],['one of the Nine Concubines',9],['Jieyu',9],['Meiren',9],['Cairen',9]];
+function takeConsort(g,r){const p=me(g),R=RANKS[r];if(p.royal!=='emperor'||p.gender!=='male'||p.age<15||!R||g.pending.length)return 'Not possible now.';
+ if(Object.values(g.people).filter(q=>q.alive&&q.rank===r&&q.spouse===p.id).length>=R[1])return 'That rank is filled.';
+ const c=person(g,{gender:'female',age:int(g,16,22),status:88-r*5,rank:r,spouse:p.id,joined:g.year});(p.consorts=p.consorts||[]).push(c.id);g.realm.treasury=clamp(g.realm.treasury-Math.max(1,4-Math.floor(r/2)));if(r<4)g.realm.court=clamp(g.realm.court+3);
+ tag(g);log(g,`${full(c)} enters the inner palace as ${R[0]}.`);return `${full(c)} is invested as ${R[0]}.`}
+function matter(g,id){if(me(g).royal!=='emperor'||me(g).age<12||g.pending.length||g.used+2>cap(g))return;g.used+=2;g.pending.push(id)}
+function act(g,k){const p=me(g);if(g.used>=cap(g)||!p.alive||!acts[k].ok(p,g))return null;g.done=g.done||{};const n=g.done[k]||0;g.done[k]=n+1;g.used++;g.repeat=n>0;const out=acts[k].run(g);g.repeat=false;return out+(n?' This year’s earnings are not paid twice.'.repeat(['labour','glean','silk','craft','harvest','stock','teach','retain','home','caravan','rents'].includes(k)):'')}
+
+function jobBlock(g,k){const p=me(g),j=rules(g).jobs[k];
+ if(['heir','prince','grandchild','emperor'].includes(p.royal))return 'Not open to the imperial family';
+ if(p.age<j.min)return `From age ${j.min}`;
+ if(j.male&&p.gender!=='male')return 'Closed to women in Tang';
+ if(j.female&&p.gender!=='female')return 'Women only';
+ if(j.smarts&&p.smarts<j.smarts)return `Needs learning ${j.smarts}`;
+ if(j.health&&p.health<j.health)return `Needs health ${j.health}`;
+ if(j.status&&p.status<j.status)return `Needs standing ${j.status}`;
+ if(j.capital&&g.money<j.capital)return `Needs ${j.capital.toLocaleString()} cash`;
+ if(j.exam&&!p.passed)return 'Pass the examination first';
+ if(j.exam&&p.degree&&!p.selected)return 'Win the Personnel selection first';
+ return null}
+
+/* Marriage: families propose candidates; accept or decline */
+function proposals(g){
+ const p=me(g);if(p.spouse&&g.people[p.spouse]?.alive)return[];if(p.age<16||!p.alive)return[];
+ if(g.offers?.year===g.year&&g.offers.for===p.id)return g.offers.list;
+ const list=[-14,0,15].map(d=>{const status=clamp(p.status+d+int(g,-6,6),3,95),age=Math.max(16,p.age+(p.gender==='male'?int(g,-10,-1):int(g,-1,6)));
+  return {gender:p.gender==='male'?'female':'male',family:pick(g,rules(g).surnames.filter(n=>n!==p.family)),given:pick(g,rules(g)[p.gender==='male'?'female':'male']),age,status,trait:pick(g,TRAITS),smarts:int(g,25,80),seed:'o'+int(g,1,1e7),
+  gift:Math.round((500+status*status*4)/100)*100, dowry:Math.round(status*status*(p.gender==='male'?3:1)/100)*100}});
+ list[0].gift=Math.min(list[0].gift,Math.max(0,Math.floor(g.money/2)));list[0].dowry=Math.min(list[0].dowry,3000);list[0].modest=true;
+ g.offers={year:g.year,for:p.id,list};return list;
+}
+function marry(g,i){const p=me(g),o=proposals(g)[i];
+ if(o&&p.gender==='female'&&['prince','grandchild'].includes(p.royal)){const before=p.spouse,out=wed(g,i);if(p.spouse!==before){g.people[p.spouse].office='Commandant-escort';g.pending.push('betroth','wed')}return out}
+ return wed(g,i)}
+function wed(g,i){const p=me(g),o=proposals(g)[i];if(!o)return 'No proposal.';
+ if(o.status>p.status+25&&!o.modest)return 'Their family declines: your standing is too low.';
+ const cost=p.gender==='male'?o.gift:Math.round(o.gift/2); if(g.money<cost)return 'Your household cannot afford the marriage gifts.';
+ pay(g,cost);pay(g,-o.dowry);const {gift,dowry,modest,...d}=o;const s=person(g,d);s.born=g.year-s.age;
+ s.spouse=p.id;p.spouse=s.id;p.widowed=false;p.status=clamp(p.status+(s.status-p.status)*.25);p.happy=clamp(p.happy+8);g.offers=null;
+ log(g,`${full(p)} married ${full(s)}.`);return `The six rites are completed. You and ${s.given} are married.`}
+function divorce(g){const p=me(g),s=g.people[p.spouse];if(!s)return;(p.past=p.past||[]).push(s.id);(s.past=s.past||[]).push(p.id);s.spouse=null;p.spouse=null;p.happy=clamp(p.happy-6);p.status=clamp(p.status-4);log(g,`You and ${full(s)} parted by mutual consent (heli).`)}
+
+function buy(g,id,n=1){const t=rules(g).property.find(x=>x.id===id),p=me(g);if(p.age<16)return 'You must be 16 to buy property.';if(!Number.isInteger(n)||n<1||n>100)return 'Choose 1 to 100.';if(g.money<t.price*n)return `You can afford ${Math.floor(g.money/t.price)}; you are ${(t.price*n-g.money).toLocaleString()} cash short.`;g.money-=t.price*n;for(let k=0;k<n;k++){g.props.push({id,bought:g.year,by:full(p),place:p.place,no:g.props.filter(x=>x.id===id).length+1});p.status=clamp(p.status+(t.price>50000?6:2))}log(g,`Bought: ${n} × ${t.name}.`);return 'The deeds are sealed.'}
+const HORSES=[['Riding horse',8000,40],['Fine Longyou horse',45000,65],['Ferghana-blood horse',300000,85],['Celebrated steed',1500000,97]],VENTURES=[['Merchant partnership',20000,1],['Western Regions trade expedition',150000,2],['Canal warehouses and transport',1000000,3]];
+function buyHorse(g,i){const h=HORSES[i],p=me(g);if(!h||!p.alive||p.age<16)return 'You must be 16.';if(g.money<h[1])return `You are ${(h[1]-g.money).toLocaleString()} cash short.`;g.money-=h[1];const H=g.horses=g.horses||[];
+ H.push({id:g.nextId++,name:pick(g,['Swift Cloud','Red Hare','Night Frost','Jade Flower','Autumn Wind','White Dew'])+' '+(H.length+1),kind:h[0],price:h[1],quality:h[2],born:g.year-int(g,3,7),health:int(g,75,100),training:int(g,5,30),temper:pick(g,['calm','spirited','stubborn','bold']),coat:pick(g,['bay','black','grey','chestnut','piebald']),bought:g.year,by:full(p)});log(g,`Bought a horse: ${h[0]}.`);return 'The horse is led into your stable.'}
+function trainHorse(g,id){const h=(g.horses||[]).find(x=>x.id===id);if(!h||h.trained===g.year)return 'Already trained this year.';if(g.money<1000)return 'Training costs 1,000.';g.money-=1000;h.trained=g.year;h.training=Math.min(100,h.training+int(g,5,12));return `${h.name} improves.`}
+const horseValue=(g,h)=>Math.round(h.price*(g.year-h.born>15?.3:.7)*(1+h.training/500));
+function sellHorse(g,id){const H=g.horses||[],i=H.findIndex(x=>x.id===id);if(i<0)return 'Not found.';pay(g,-horseValue(g,H[i]));log(g,`Sold ${H[i].name}.`);H.splice(i,1);return 'Sold.'}
+function invest(g,i){const v=VENTURES[i],p=me(g);if(!v||!p.alive||p.age<16)return 'You must be 16.';if(g.money<v[1])return `You are ${(v[1]-g.money).toLocaleString()} cash short.`;g.money-=v[1];(g.invest=g.invest||[]).push({id:g.nextId++,name:v[0],amt:v[1],start:g.year,due:g.year+v[2]});return 'Your capital is committed.'}
+function mature(g){for(const v of g.invest||[])if(!v.done&&g.year>=v.due){const r=rand(g),m=r<.2?.4:r<.45?.9:r<.85?1.15*(v.due-v.start)**.5:1.5*(v.due-v.start)**.5;v.back=Math.round(v.amt*m);v.done=true;pay(g,-v.back);log(g,`${v.name} returned ${v.back.toLocaleString()} on ${v.amt.toLocaleString()}.`)}}
+function takeConcubine(g){const p=me(g),n=(p.consorts||[]).filter(i=>g.people[i]?.alive).length,need=10000+20000*(n+1);
+ if(!p.alive||p.royal==='emperor'||p.gender!=='male'||p.age<18||g.pending.length)return 'Not possible now.';
+ if(!g.people[p.spouse]?.alive)return 'A principal wife comes first.';
+ if(g.money<need)return `Supporting another household needs ${need.toLocaleString()} cash in hand.`;
+ g.money-=10000;const c=person(g,{gender:'female',age:int(g,17,24),status:28,spouse:p.id,joined:g.year});c.qie=true;(p.consorts=p.consorts||[]).push(c.id);log(g,`${full(c)} entered the household as a concubine.`);return `${full(c)} joins the household as a concubine.`}
+function sell(g,i){const x=g.props[i];if(!x)return;const t=rules(g).property.find(y=>y.id===x.id);pay(g,-Math.round(t.price*.8));g.props.splice(i,1);log(g,`Sold: ${t.name}.`)}
+
+/* Succession: children, then grandchildren, then siblings and their children */
+function heirs(g){
+ const named=me(g).royal==='emperor'&&sons(g).find(c=>c.royal==='heir');if(named)return[named];
+ const p=me(g),alive=i=>g.people[i]?.alive;
+ let h=p.children.filter(alive);
+ if(!h.length){const walk=(i,d)=>d>6?[]:(g.people[i]?.children||[]).flatMap(c=>alive(c)?[c]:walk(c,d+1));h=p.children.flatMap(c=>walk(c,1))}
+ if(!h.length){const sibs=Object.values(g.people).filter(q=>q.id!==p.id&&q.parents.some(i=>p.parents.includes(i)));h=sibs.flatMap(q=>q.alive?[q.id]:q.children.filter(alive))}
+ /* last resort: the nearest living blood relative (cousins, uncles, aunts) */
+ if(!h.length){let ring=[p.id];const seen=new Set(ring);while(ring.length&&!h.length){ring=ring.flatMap(i=>{const q=g.people[i],a=g.archive.find(r=>r[0]===i);return [...(q?q.parents:a?a[4]:[]),...(q?q.children:[...Object.values(g.people),...g.archive.map(r=>({id:r[0],parents:r[4]}))].filter(c=>c.parents.includes(i)).map(c=>c.id))]}).filter(i=>!seen.has(i)&&seen.add(i));h=ring.filter(alive)}}
+ return [...new Set(h)].map(i=>g.people[i]).sort((a,b)=>b.age-a.age);
+}
+function succeed(g,id){settle(g);(g.heads=g.heads||[]).push(g.current);
+ const wasEmp=me(g).royal==='emperor',designated=g.people[id]?.royal==='heir';
+ const old=me(g),list=heirs(g),h=g.people[id];if(!h||!list.includes(h))return;
+ /* Tang custom divided property among sons; daughters chiefly received dowries. */
+ const kids=old.children.map(i=>g.people[i]).filter(c=>c?.alive);
+ const sons=kids.filter(c=>c.gender==='male').length;
+ let share=1;
+ if(kids.includes(h)&&sons) share=h.gender==='male'?1/sons:.1;
+ else if(kids.includes(h)) share=1/kids.length;
+ g.money=Math.round(g.money*share);g.debt=Math.round(g.debt*share);
+ g.debt=Math.min(g.debt,8000);
+ const n=Math.ceil(g.props.length*share);g.props=g.props.slice(0,n);
+ g.current=h.id;g.generation++;g.used=0;g.pending=[];g.offers=null;g.over=false;
+ log(g,`${full(h)} now carries the household (generation ${g.generation}).`);
+ prune(g);tag(g);
+}
+/* Keep saves small: distant dead become one-line archive records */
+function prune(g){
+ const p=me(g),keep=new Set([p.id]);
+ const up=(i,d)=>{const q=g.people[i];if(!q||d>20)return;keep.add(i);q.parents.forEach(x=>up(x,d+1))};up(p.id,0);
+ for(const q of Object.values(g.people)) if(q.alive){keep.add(q.id);q.parents.forEach(x=>keep.add(x));if(q.spouse)keep.add(q.spouse)}
+ for(const i of [...keep]){const q=g.people[i];if(q)[...partners(g,q),...q.children].forEach(x=>keep.add(x))}
+ for(const q of Object.values(g.people)) if(!keep.has(q.id)&&!q.memorial&&!q.enshrined){
+  g.archive.push([q.id,full(q),q.born,q.died||null,q.parents,q.gender]);delete g.people[q.id]}
+}
+function answer(g,i){const e=ID.events.find(e=>e.id===g.pending[0]);if(!e)return '';const[label,fx]=e.choices[i];if(e.id==='capping'||e.id==='hairpin')rite(g,i===0);const out=apply(g,fx);g.pending.shift();log(g,`${e.title}: ${label}.${out?' '+out:''}`);return out}
+
+const ev=(id,title,text,art,when,choices,court)=>ID.events.push({id,title,text,art,when,choices,court,w:3});
+const is=(...k)=>(p,y,g)=>p.age>=6&&k.includes(cls(g,p));
+ev('drought','The rains fail','The millet withers, and the grain tax is still due.','fields',is('farmer','poor','peasant'),[['Eat less and pay',{health:-8,money:-500}],['Borrow grain',{money:-1800,happy:-4}]]);
+ev('levy','A labour levy','The county calls for hands to repair the canal.','village',is('farmer','poor','peasant','artisan'),[['Go yourself or with your father',{health:-7,status:2}],['Pay to be excused',{money:-1200}]]);
+ev('slight','Market rank','A minor official mocks your family’s trade.','market',is('merchant'),[['Bow and offer a gift',{money:-1500,status:3}],['Answer back',{happy:4,status:-6}]]);
+ev('patron','A call on a patron','A senior official will read your writing.','study',is('scholar','official','declined'),[['Present your best work',{status:5,happy:-2}],['Stay home and study',{smarts:4}]]);
+ev('alliance','Clan business','Your elders expect you at the ancestral rites.','mansion',is('noble'),[['Attend in full dress',{status:4,money:-4000}],['Plead illness',{status:-5,happy:5}]]);
+ev('slander','Whispers at court','A faction says the heir is impatient for the throne.','palace',p=>p.royal==='heir'&&p.age>=8,[['Withdraw and study',{danger:-12,favor:-3}],['Confront the accusers',{danger:14,status:3}]],true);
+ev('rite','The spring rite','You must stand before the officials and perform it flawlessly.','gate',p=>p.royal==='heir'&&p.age>=7,[['Rehearse for weeks',{favor:6,happy:-5}],['Trust your memory',{favor:-4,happy:4}]],true);
+ev('tutor','The palace tutor','Your tutor reports on your conduct.','study',p=>['heir','prince','grandchild'].includes(p.royal)&&p.age>=6&&p.age<18,[['Obey him',{smarts:5,favor:3,happy:-3}],['Slip away to play',{happy:7,favor:-6}]],true);
+ev('faction','A dangerous friendship','Ministers seek a prince to gather around.','mansion',p=>['prince','grandchild'].includes(p.royal)&&p.age>=15,[['Refuse politely',{favor:5}],['Receive them',{status:5,favor:-12}]],true);
+ev('festival','A palace festival','Lanterns, music and the whole imperial kin assembled.','palace',p=>['heir','prince','grandchild','emperor'].includes(p.royal),[['Offer a poem',{smarts:2,favor:4}],['Enjoy the music',{happy:8}]],true);
+const E=(id,title,text,art,ch)=>ev(id,title,text,art,()=>false,ch,true);
+E('betroth','The betrothal edict','The throne names your husband. He is made Commandant-escort (fuma duwei), and the two families exchange gifts.','palace',[['Accept with full courtesy',{favor:6,status:2}],['Ask privately about his character',{smarts:2,happy:4,favor:-3}]]);
+E('wed','A princess’s wedding','Lanterns line the road to your own residence, where you will live with him and receive his family.','mansion',[['Honour his parents as a daughter-in-law',{status:4,favor:4,happy:-2}],['Stand on your imperial rank',{happy:5,favor:-5,status:-2}]]);
+E('mourn','The late emperor','Before the coffin in the palace you receive the testamentary edict. The court puts on mourning.','palace',[['Observe the rites fully',{court:8,happy:-6}],['Turn quickly to government',{people:4,court:-5}]]);
+E('accede','Accession in the Taiji Palace','Drums sound at dawn. Officials in court dress and foreign envoys stand in ranks as you take the throne and a new reign is proclaimed. What will your act of grace be?','gate',[['A great amnesty',{people:10,court:3}],['Remit a year’s taxes',{people:15,treasury:-15}],['Reward officials and troops',{court:10,army:10,treasury:-15}]]);
+E('invest','Investiture of the Crown Prince','In full court the patent and seal are conferred, and your son moves to the Eastern Palace with tutors and officials of his own.','palace',[['A grand ceremony',{treasury:-6,court:8}],['A restrained ceremony',{court:2,people:2}]]);
+E('crisis','The realm is in danger','Unrest, a weak frontier or a divided court can no longer be ignored.','gate',[['Open the granaries',{people:15,treasury:-12}],['Send the army',{army:8,people:-8,treasury:-8}],['Replace the chief ministers',{court:15,people:2}]]);
+E('audienceE','Court audience','The chief ministers disagree over corvée labour for a canal.','palace',[['Build it now',{treasury:8,people:-9}],['Delay it',{people:6,court:-3}]]);
+E('censor','Memorials','A censor accuses a powerful official of taking bribes.','study',[['Investigate and dismiss him',{court:-7,people:8,treasury:4}],['Keep him in office',{court:6,people:-6}]]);
+E('appoint','Appointment','A chief minister’s post stands empty.','study',[['A blunt, able examination graduate',{people:8,court:-5}],['A great-clan candidate',{court:9,people:-3}]]);
+E('revenue','State finances','The registers show many households missing from the tax rolls.','market',[['Order a new registration',{treasury:12,people:-6}],['Lighten the levy',{people:9,treasury:-8}]]);
+E('frontier','Frontier report','Raiders threaten the northwest.','fields',[['Reinforce the garrisons',{army:12,treasury:-10}],['Offer a marriage and gifts',{people:3,army:-4,treasury:-5}]]);
+E('envoys','Foreign envoys','Envoys arrive with tribute and requests for trade.','gate',[['Receive them lavishly',{treasury:-7,court:6,army:4}],['Receive them simply',{treasury:4,court:-3}]]);
+const rite=(id,t,x,art)=>ev(id,t,x,art,()=>false,[['Perform the rite with care',{status:3,happy:3,smarts:1}],['Keep it simple',{happy:5}]],true);
+rite('capping','Capping ceremony','Your hair is bound and capped before your elders. You are now a man, with a man’s duties.','courtyard');
+rite('hairpin','Hairpin ceremony','Your hair is put up with a pin. You are now counted a woman, and marriage may be discussed.','courtyard');
+/* id, name, art, min age, max age, who, effects */
+for(const [id,name,art,lo,hi,who,fx] of [
+ ['read','Read for pleasure','study',7,99,'',{smarts:2,happy:3}],['brush','Practise calligraphy','study',6,99,'',{smarts:2,status:1}],['music','Learn music','garden',5,60,'',{happy:5,smarts:1}],
+ ['friends','Meet friends','garden',8,99,'',{happy:6,status:1}],['temple','Visit a temple','gate',5,99,'',{happy:4,health:1}],['fair','Go to the market','market',6,99,'common',{happy:4,money:-200}],
+ ['manners','Learn etiquette','courtyard',5,17,'',{status:3,happy:-2}],['feast','Join a festival','market',4,99,'',{happy:7,money:-300}],
+ ['harvest','Manage the harvest','fields',18,65,'farmer poor',{money:2200,health:-4}],['stock','Manage stock and hired help','market',18,70,'merchant artisan',{money:2500,happy:-3}],
+ ['hunt','Hunt with the clan','fields',14,55,'noble military',{health:3,status:3,money:-1500}],['retain','Manage clan estates and retainers','mansion',20,99,'noble',{money:5000,happy:-3,status:2}],
+ ['clerk','Copy documents for your father’s office','study',12,30,'official gentry',{smarts:3,status:3}],['patrons','Call on superiors','courtyard',18,65,'official scholar gentry',{status:4,happy:-2,money:-600}],
+ ['teach','Take in pupils','study',20,99,'scholar declined gentry',{money:1200,status:2,smarts:1}],
+ ['kids','Teach your children','study',18,99,'parent',{happy:4,smarts:1}],['elders','Care for your parents','courtyard',15,99,'elders',{happy:3,status:2,money:-400}],
+ ['home','Settle household affairs','courtyard',25,99,'head',{status:2,happy:-2,money:300}],['rest','Rest and reflect','garden',50,99,'',{health:6,happy:3}],
+ ['herd','Herd and feed the animals','fields',5,15,'farmer poor peasant',{health:2,happy:2}],['workshop','Help in the workshop','market',5,15,'artisan',{smarts:2,status:1}],
+ ['rods','Reckon accounts with counting rods','market',6,17,'merchant',{smarts:3}],['recite','Recite for your elders','study',5,15,'scholar declined gentry',{smarts:3,status:1}],
+ ['calls','Attend your elders’ callers','courtyard',7,17,'official gentry',{status:3,smarts:1}],['ancestors','Serve at the ancestral rites','mansion',5,99,'noble landowner',{status:2,happy:1}],
+ ['bow','Archery with your father’s comrades','fields',7,17,'military',{health:3,status:1}],['etiquette','Court etiquette drill','palace',5,17,'heir prince grandchild',{status:2,favor:3,happy:-2}],
+ ['rents','Inspect fields and collect rents','fields',16,99,'landowner',{money:4000,status:1}],['dykes','Oversee irrigation and tenants','fields',16,99,'landowner',{smarts:1,status:2}]]){
+ acts[id]={name,art,ok:(p,g)=>p.age>=lo&&p.age<=hi&&!((id==='read'||id==='brush')&&hard(g,p)&&p.edu<3)&&(!who||(who==='parent'?p.children.some(i=>g.people[i]?.alive&&g.people[i].age<18):who==='elders'?p.parents.some(i=>g.people[i]?.alive):who==='head'?!p.parents.some(i=>g.people[i]?.alive):who==='common'?!['heir','prince','grandchild','emperor'].includes(p.royal):who.split(' ').includes(cls(g,p)))),
+  run:g=>{apply(g,fx);if(id==='kids')for(const i of me(g).children){const c=g.people[i];if(c?.alive&&c.age<18)c.smarts=clamp(c.smarts+4)}return name+': done.'}}}
+/* Major events: compare before and after any action, so nothing processed goes unannounced */
+function snap(g){const p=me(g),m={};for(const q of Object.values(g.people))m[q.id]={alive:q.alive,spouse:q.spouse,royal:q.royal,n:q.children.length,rel:q.id===p.id?'':relName(g,q),fief:q.fief};
+ return{cur:p.id,m,royal:p.royal,passed:p.passed,selected:p.selected,health:p.health,debt:g.debt,pending:g.pending.join()}}
+/* Wording for a death notice, taken from the records and the title held at death. */
+function deathLine(g,q){const p=me(g),parents=p.parents.map(i=>g.people[i]).filter(Boolean),dad=parents.find(x=>x.gender==='male');
+ let rel=relName(g,q);const own=p.parents.includes(q.id),legit=q.gender==='female'&&dad?.spouse===q.id;
+ if(own){const kind=p.adopted?'Adoptive':'Biological';rel=(legit?'Legitimate and ':'')+kind+' '+(q.gender==='female'?'Mother':'Father')}
+ else rel=rel.replace(/(^|[ -])[a-z]/g,m=>m.toUpperCase());
+ let t=titleOf(q).replace(/ \(.*\)/,'');if(q.qie&&q.rank==null&&!q.empress)t='Concubine';
+ if(t==='Empress'&&dad?.royal==='emperor'&&!dad.alive&&(legit||(dad.past||[]).includes(q.id)))t='Empress Dowager';
+ const who=/^one of/.test(t)?`${full(q)}, ${t},`:/^Empress/.test(t)?`the ${t} ${full(q)},`:/ of /.test(t)?`${full(q)}, ${t},`:`${t?t+' ':''}${full(q)},`;
+ return {rel,text:`Your ${rel}, ${who} has passed away, aged ${q.age}.`}}
+function relName(g,q){const p=me(g);if((p.consorts||[]).includes(q.id))return 'consort';return relation(g,q)}
+function news(g,b){const p=me(g),n0=(g.news=g.news||[]).length;
+ const add=(kind,title,text,q=p)=>g.news.push({id:(g.news.at(-1)?.id||0)+1,y:g.year,age:p.age,kind,title,text,seen:false,who:{seed:q.seed,gender:q.gender,age:q.age,status:q.status,look:q.look,given:q.given,id:q.id}});
+ for(const q of Object.values(g.people)){const o=b.m[q.id],rel=q.id===p.id?'':relName(g,q);
+  if(o?.alive&&!q.alive&&q.id!==b.cur&&o.rel!=='kin'&&o.rel){const emp=q.royal==='emperor';const d=deathLine(g,q);add('death',emp?'The Emperor has died':`Death of your ${d.rel}`,d.text+(emp?' The court enters mourning and the succession is decided.':o.rel==='consort'||q.empress?' Her rank and children remain in the household record.':' They remain in your family record.'),q)}
+  if(!o&&q.age===0&&q.parents.includes(p.id)){const heir=p.royal==='emperor'||p.royal==='heir',m=q.parents.map(i=>g.people[i]).find(x=>x&&x.id!==p.id);add('birth',heir?'An imperial child is born':'A child is born',`Your ${q.gender==='male'?'son':'daughter'} ${full(q)} was born${m?' to you and '+full(m):''}.`,q)}
+  if(o&&!o.spouse&&q.spouse&&g.people[q.spouse]&&q.rank==null&&(q.id===p.id||p.children.includes(q.id)))add('joy',q.id===p.id?'Your marriage':'Your child marries',`${full(q)} is married to ${full(g.people[q.spouse])}.`,q);
+  if(o&&q.id!==p.id&&o.royal!=='heir'&&q.royal==='heir')add('imperial','A Crown Prince is designated',`${full(q)}, your ${rel}, is now heir to the throne.`,q);
+  if(o&&q.id!==p.id&&o.royal==='heir'&&q.royal==='prince')add('grave','A Crown Prince is removed',`${full(q)}, your ${rel}, is no longer heir.`,q)}
+ if(b.cur!==p.id&&p.royal==='emperor')add('imperial','You ascend the throne',`The former Emperor is dead. ${full(p)} now reigns.`);
+ if(b.cur===p.id&&p.alive){
+  if(b.royal!==p.royal){if(p.royal==='emperor')add('imperial','You ascend the throne',`${full(p)} is now Emperor. Mourning and accession rites follow.`);else if(p.royal==='heir')add('imperial','You are named Crown Prince','You are now heir to the throne.');else if(b.royal==='heir')add('grave','You are deposed as heir','You lose the Eastern Palace and the right of succession.')}
+  if(!b.passed&&p.passed)add('joy','Examination passed',`You passed the ${p.degree} examination.`);
+  if(!b.selected&&p.selected)add('joy','Appointed fit for office','The Ministry of Personnel has selected you.');
+  if(!b.m[p.id].fief&&p.fief)add('imperial','Investiture',`You are now styled ${p.fief}.`);
+  if(b.health>=25&&p.health<25)add('grave','Grave illness or injury','Your life is in danger. Seek a physician.');
+  if(b.debt<6000&&g.debt>=6000)add('grave','Serious debt',`Your household now owes ${g.debt}.`)}
+ if(!b.pending.includes('crisis')&&g.pending.includes('crisis'))add('grave','The realm is in crisis','Unrest, weakness or a divided court demands your decision.');
+ if(g.news.length>200)g.news=g.news.slice(-200);return g.news.length-Math.min(n0,200)}
+/* Household members and their families of origin */
+const household2=g=>{const p=me(g);return partners(g,p).map(i=>g.people[i]).filter(Boolean).sort((a,b)=>(a.rank??-1)-(b.rank??-1))};
+function origin(g,q){if(!q.origin){const h=hash2(q.seed||q.id),R=rules(g),at=(a,n=0)=>a[(h+n)%a.length],t=q.status>=75?['a great lineage','Prefect','wealthy and influential']:q.status>=50?['an official family','County magistrate','comfortable']:q.status>=30?['a scholar household','Teacher','modest']:['a commoner household','Farmer','poor'];
+ q.origin={family:q.family,line:t[0],wealth:t[2],father:`${q.family} ${at(R.male)}`,job:t[1],mother:`Lady ${at(R.surnames,3)}`}}return q.origin}
+function rankMove(g,id,dir){const p=me(g),q=g.people[id];if(p.royal!=='emperor'||p.age<15||!q?.alive||!(p.consorts||[]).includes(id))return 'Not possible.';
+ if(dir==='time'){q.regard=clamp((q.regard??50)+Math.max(1,Math.round((100-(q.regard??50))/12)));return `You spend time with ${q.given}.`}
+ const note=t=>{(q.hist=q.hist||[]).push(`${g.year}: ${t}`);log(g,`${full(q)}: ${t}.`);tag(g);return `${full(q)}: ${t}.`};
+ if(dir==='empress'){if(g.people[p.spouse]?.alive)return 'There is already an Empress.';if(q.rank>3)return 'Only one of the four consorts may be raised here.';p.consorts=p.consorts.filter(i=>i!==id);p.spouse=id;delete q.rank;q.empress=true;g.realm.court=clamp(g.realm.court-6);return note('invested as Empress')}
+ let r=q.rank+(dir==='up'?-1:1);if(r<0||r>=RANKS.length)return 'No further rank.';
+ if(household2(g).filter(x=>x.alive&&x.rank===r).length>=RANKS[r][1])return 'That rank is filled.';
+ q.rank=r;q.status=88-r*5;q.regard=clamp((q.regard??50)+(dir==='up'?10:-20));g.realm.court=clamp(g.realm.court-2);return note((dir==='up'?'promoted to ':'demoted to ')+RANKS[r][0])}
+ID.sim={riteText,riteCost,NAMES,ENDS,incorporate,eligible,successor,settle,upgrade,snap,news,origin,rankMove,members:household2,takeConsort,RANKS,cap,titleOf,sons,designate,matter,enthrone,household,tag,examInfo,examStep,fare,adopt,adoptBlock,nephews,newGame,ageUp,act,acts,jobBlock,proposals,marry,divorce,takeConcubine,married,wed_life,life,COLLECT,GATHER,CAUSES,HORSES,VENTURES,buyHorse,trainHorse,sellHorse,horseValue,invest,founder,grounds,enshrine,reign,eraLabel,nameReign,partners,hall,memorial,respects,buy,sell,heirs,succeed,answer,finances,relation,full,me,rules,pay};
+})();
+
+</script>
+<script>
+/* Three slots in localStorage, each with a previous-version backup for recovery. */
+(function(){
+const key=n=>'imperial-dynasty:slot'+n;
+const mem={};
+const get=k=>{try{return localStorage.getItem(k)??mem[k]??null}catch{return mem[k]??null}};
+const set=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,v);return true}catch{return false}};
+const del=k=>{delete mem[k];try{localStorage.removeItem(k)}catch{}};
+function parse(s){try{const g=JSON.parse(s);return g&&g.v===1&&g.people?.[g.current]&&ID.period(g.period)?.rules?ID.sim.upgrade(g):null}catch{return null}}
+ID.save={
+ write(n,g){const old=get(key(n));if(old&&parse(old))set(key(n)+':bak',old);return set(key(n),JSON.stringify(g))},
+ read(n){const a=parse(get(key(n)));if(a)return a;return parse(get(key(n)+':bak'))},
+ remove(n){del(key(n));del(key(n)+':bak')},
+ parse
+};
+})();
+
+</script>
+<script>
+(function(){
+const S=ID.sim,A=ID.art,$=s=>document.querySelector(s);
+const app=$('#app'),nav=$('#nav'),modal=$('#modal');
+let g=null,slot=1,view='menu',draft=null,saved=true;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cash=n=>Math.round(n).toLocaleString('en-US');
+const btn=(act,label,arg='',cls='',dis=false)=>`<button class="btn ${cls}" data-act="${act}" data-arg="${arg}" ${dis?'disabled':''}>${label}</button>`;
+const bar=(l,v,c)=>`<div class="stat"><span>${l}</span><i><b style="width:${v}%;background:${c}"></b></i><em>${v}</em></div>`;
+const banner=(art,title,sub='')=>`<header class="banner">${A.scene(art)}<div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div></header>`;
+const autosave=()=>{if(g)saved=ID.save.write(slot,g)};
+const homeArt=()=>{const p=S.me(g),ids=g.props.map(x=>x.id);
+ if(p.royal||!g.props.length)return S.household(g,p).art;
+ if(p.job==='palace')return 'palace';if(ids.includes('mansion'))return 'mansion';if(ids.includes('court')||p.status>=55)return 'courtyard';
+ if(p.job==='merchant'||p.job==='artisan')return 'market';if(p.job==='farmer')return 'fields';return 'village'};
+
+const QTY={},OPEN={};let hallFrom='house',hallTab='main';
+addEventListener('popstate',()=>{if(view!=='hall'||!g)return;if(!modal.hidden&&!(g.news||[]).some(n=>!n.seen)){close();try{history.pushState({hall:1},'','#hall')}catch(e){}return}view=hallFrom;render()});
+document.addEventListener('input',e=>{const k=e.target.dataset?.q;if(k)QTY[k]=Math.min(100,Math.max(1,parseInt(e.target.value)||1))});
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.cat;if(k)OPEN[k]=e.target.open},true);
+const choose=q=>`<p><strong>${esc(S.full(q))}</strong></p><div class="pair">${btn('memo','Ancestral rites',q.id+':hall')}${btn('memo','Burial and memorial',q.id+':burial','quiet')}</div>`;
+const views={
+ hall(){const dead=S.hall(g).map(x=>x.q),f=S.founder(g),H=dead.filter(q=>q.enshrined||q===f).sort((a,b)=>(b===f)-(a===f)||a.born-b.born),C=dead.filter(q=>!H.includes(q)&&S.grounds(g,q).length),rank=S.me(g).royal||S.me(g).status>=70?2:S.me(g).status>=30?1:0;
+  const why=q=>(q.enshrined?.why||S.grounds(g,q)).join(' · ');
+  const tab=q=>`<button data-act="who" data-arg="${q.id}" style="writing-mode:vertical-rl;min-height:${q===f?150:112}px;width:${q===f?54:42}px;background:#3b1f14;color:#f1d58a;border:2px solid #b8934a;border-radius:18px 18px 2px 2px;font:inherit;padding:10px 4px">${esc(S.full(q))}</button>`;
+  const wood=rank===2?'#7a1f16':'#5a3a22',main=`<div style="background:linear-gradient(#2a170e,#6b4a2c);border-top:${rank?18:6}px solid ${wood};border-left:${rank?12:0}px solid ${wood};border-right:${rank?12:0}px solid ${wood};padding:14px 6px 0;text-align:center;color:#f1d58a">
+   ${rank?'<div style="display:inline-block;border:2px solid #b8934a;padding:4px 22px;letter-spacing:6px">祠堂</div>':'<div>家中神位 · Household altar</div>'}
+   <div style="margin:18px 0 0">${H[0]?tab(H[0]):'<p>No tablet yet. The hall waits for its first honoured ancestor.</p>'}</div>
+   <div style="display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px;margin-top:10px">${H.slice(1,9).map(tab).join('')}</div>
+   <div style="height:14px;background:#8a2f1f;border-top:3px solid #b8934a;margin-top:6px"></div><div aria-hidden="true" style="font-size:22px;padding:8px">🕯️　⚱️　🕯️</div></div>${btn('respects','Offer incense and bow','','primary wide')}`;
+  const list=H.map(q=>`<div class="card">${btn('who',esc(S.full(q)),q.id,'wide')}<p class="note">${why(q)}${q.enshrined?' · enshrined '+q.enshrined.year:''}</p></div>`).join('')||'<p>None yet.</p>';
+  const cand=C.map(q=>`<div class="card"><strong>${esc(S.full(q))}</strong><p class="note">${why(q)}</p>${btn('enshrine','Enshrine',q.id,'wide')}</div>`).join('')||'<p class="note">No other relative has a recorded ground yet.</p>';
+  const hist=H.filter(q=>q.enshrined).sort((a,b)=>a.enshrined.year-b.enshrined.year).map(q=>`<p><strong>${q.enshrined.year}</strong> · ${esc(S.full(q))}: ${why(q)}</p>`).join('')||'<p>No enshrinements yet.</p>';
+  return `${banner('mansion',esc(g.surname)+' Family Ancestral Hall','祠堂')}<section>${btn('back','‹ Back','','wide')}<div class="pair">${btn('hallTab','Main hall','main',hallTab==='main'?'primary':'')}${btn('hallTab','Honoured','list',hallTab==='list'?'primary':'')}</div><div class="pair">${btn('hallTab','Nominate','cand',hallTab==='cand'?'primary':'')}${btn('hallTab','History','hist',hallTab==='hist'?'primary':'')}</div>${{main,list,cand,hist}[hallTab]}</section>`},
+ lineage(){const me=S.me(g),N=new Map(g.archive.map(a=>[a[0],{id:a[0],name:a[1],born:a[2],died:a[3],parents:a[4]||[],gender:a[5],old:true}]));Object.values(g.people).forEach(q=>N.set(q.id,q));
+  const kids=new Map();N.forEach(q=>q.parents.forEach(i=>kids.set(i,[...(kids.get(i)||[]),q.id])));
+  const name=q=>esc(q.old?q.name:S.full(q)),line=[me.id],seen=new Set();
+  for(let q=N.get(me.id);q&&line.length<40;){const ps=q.parents.map(i=>N.get(i)).filter(Boolean);q=ps.find(x=>(x.old?x.name:S.full(x)).startsWith(g.surname))||ps.find(x=>x.gender==='male')||ps[0];if(q)line.unshift(q.id)}
+  const facts=q=>`${q.born}–${q.died||(q.alive?'living':'?')}${!q.old&&S.titleOf(q)?' · '+S.titleOf(q):''}${q.memorial?' · '+(q.memorial==='hall'?'神主 ancestral rites':'family burial and memorial'):''}`;
+  const node=(id,gen)=>{const q=N.get(id);if(!q||seen.has(id))return '';seen.add(id);const ch=kids.get(id)||[],direct=line.includes(id),key='n'+id;
+   const mates=[...new Set([...(q.old?[]:S.partners(g,q)),...ch.flatMap(c=>N.get(c).parents)])].filter(i=>i!==id&&N.has(i)).map(i=>N.get(i));
+   const role=[id===line[0]?'Earliest recorded ancestor':'',(g.heads||[]).includes(id)?'Former head':'',id===me.id?'Current head of your story':direct?'Direct line':'Branch'].filter(Boolean).join(' · ');
+   const open=w=>w.old?name(w):btn('who',name(w),w.id,'quiet');
+   return `<details data-cat="${key}" ${OPEN[key]??direct?'open':''} style="margin-left:${gen?8:0}px;border-left:2px solid #a8936b;padding-left:6px"><summary><strong>${name(q)}</strong><br><small>Generation ${gen+1} · ${role}</small></summary><p>${q.gender==='male'?'Man':'Woman'} · ${facts(q)}</p>${open(q)}${!q.old&&!q.alive&&!q.memorial?choose(q):''}${mates.map(w=>`<p>${w.qie?'Concubine':w.rank!=null?'Consort':w.gender==='male'?'Husband':'Wife'}: ${open(w)}<br><small>${facts(w)}${!w.old&&!w.parents.length?' · born of the '+esc(S.origin(g,w).family)+' family':''}</small></p>${!w.old&&!w.alive&&!w.memorial?choose(w):''}`).join('')}${ch.map(c=>node(c,Math.min(gen+1,39))).join('')}</details>`};
+  return `${banner('mansion',esc(g.surname)+' Family Lineage','家譜')}<section>${btn('back','‹ Back','','wide')}<p class="note">The full family record, from the earliest ancestor this game recorded. This history is fictional.</p>${node(line[0],0)}</section>`},
+ house(){const p=S.me(g),emp=p.royal==='emperor',list=S.members(g);
+  return `${banner(emp?'palace':'courtyard','Consorts and Household',emp?'The inner palace':'Your marital household')}<section>${[true,false].map(now=>`<h2>${now?'Current household':'Former and Deceased Wives / Household Members'}</h2>`+(list.filter(q=>(q.alive&&(q.id===p.spouse||(p.consorts||[]).includes(q.id)))===now).map(q=>{const o=S.origin(g,q),kids=q.children.map(i=>g.people[i]).filter(c=>c&&p.children.includes(c.id)),rank=q.qie&&q.rank==null?'Concubine (qie)':q.rank!=null?S.RANKS[q.rank][0]:emp?'Empress':q.gender==='female'?'Principal wife':'Husband';
+   return `<div class="card"><div class="row">${A.portrait(q,84)}<div class="grow"><h3>${esc(S.full(q))}</h3><p><strong>${q.alive&&(q.id===p.spouse||(p.consorts||[]).includes(q.id))?'':'Former '}${rank}</strong></p>${q.alive?'':`<p class="note">Age at death ${q.died-q.born}</p>`}${btn('who','Open profile',q.id,'quiet')}<p>${q.alive?'Living · age '+q.age:'Died '+q.died} · born ${q.born}</p></div></div>
+   <p class="note">${q.joined?'Entered '+q.joined+' · ':''}Residence: ${q.qie?'a side room or wing of the household':emp?(q.rank==null?'the Empress’s palace':q.rank<4?'her own hall':'the side courts'):esc(S.household(g,p).home)}${q.rank!=null?' · regard '+(q.regard??50):''}</p>
+   <details><summary>Family of origin</summary><p>${esc(o.family)} family, ${o.line}; ${o.wealth}.</p><p>Father: ${esc(o.father)}, ${o.job}. Mother: ${esc(o.mother)}.</p>${(q.hist||[]).map(h=>`<p class="note">${esc(h)}</p>`).join('')}</details>
+   <details ${kids.length?'open':''}><summary>${q.gender==='female'?'Her':'His'} children with you (${kids.length})</summary>${kids.map(c=>btn('who',`${esc(S.full(c))} · ${c.gender==='male'?'son':'daughter'} · ${c.alive?c.age:'died '+c.died}${S.titleOf(c)?' · '+S.titleOf(c):''}`,c.id,'wide')).join('')}</details>
+   ${emp&&q.alive&&q.rank!=null?`<div class="pair">${btn('rank','Spend time',q.id+':time')}${btn('rank','Promote',q.id+':up')}</div><div class="pair">${btn('rank','Demote',q.id+':down','quiet')}${q.rank<4?btn('rank','Make Empress',q.id+':empress','quiet'):''}</div>`:''}</div>`}).join('')||'<p class="note">None.</p>')).join('')}${btn('hall','Ancestral Hall 祠堂','','wide')}
+  ${!emp&&p.gender==='male'?`<h2>Concubines</h2><p class="note">Tang law allowed one wife; concubines ranked below her. Gift 10,000, upkeep 4,000 a year each.</p>${btn('concubine','Take a concubine','','wide',p.age<18||!p.alive)}`:''}
+  ${emp&&p.gender==='male'?`<h2>Invest a consort</h2>${S.RANKS.map((r,i)=>btn('consort',r[0],i,'wide',p.age<15)).join('')}`:''}</section>`},
+ events(){return `${banner('gate','Major events','Every announcement, newest first')}<section>${(g.news||[]).slice().reverse().map(n=>`<button class="card row news ${n.kind}" data-act="read" data-arg="${n.id}">${A.portrait(n.who,56)}<div class="grow"><h3>${n.seen?'':'● '}${esc(n.title)}</h3><p>${n.y} · your age ${n.age}</p></div></button>`).join('')||'<p class="note">Nothing major yet.</p>'}${btn('go','Back','life','quiet wide')}</section>`},
+ court(){const p=S.me(g),r=g.realm,off=g.used+2>S.cap(g)||!p.alive||p.age<12;
+  return `${banner('palace','The Court',`${g.used} done this year · no limit`)}<section><div class="card">${[['Treasury','treasury'],['People','people'],['Army','army'],['Court','court']].map(([l,k])=>bar(l,r[k],'#b08a3e')).join('')}</div>
+  ${[['audienceE','Hold audience'],['censor','Review memorials'],['appoint','Make an appointment'],['revenue','State finances'],['frontier','Military report'],['envoys','Receive envoys']].map(([k,l])=>btn('matter',l,k,'wide',off)).join('')}${btn('go','后 Consorts and Household','house','wide')}<h2>Succession</h2>
+  ${S.sons(g).map(c=>{const m=c.parents.map(i=>g.people[i]).find(x=>x?.gender==='female');return `<div class="card row">${A.portrait(c,64)}<div class="grow"><h3>${esc(S.full(c))}, ${c.age}</h3><p>learning ${c.smarts} · health ${c.health} · ${c.trait}</p><p class="note">Mother: ${m?esc(S.full(m))+(S.titleOf(m)?', '+S.titleOf(m):''):'unknown'}</p></div>${c.royal==='heir'?'<b>Crown Prince</b>':S.eligible(c,S.me(g))?btn('name','Designate',c.id):c.adopted&&!c.adopted.imperial&&c.adopted.from!=='unknown parents'?btn('incorporate','Enter into imperial line',c.id):'<small>Not eligible</small>'}</div>`}).join('')||'<p class="note">You have no living son. Marry under Family.</p>'}</section>`},
+ exam(){const p=S.me(g),ok=S.examInfo(g).every(x=>x[1]),off=g.used>=S.cap(g)||!p.alive;
+  const step=(t,d,k,l,dis)=>`<div class="card"><h3>${t}</h3><p>${d}</p>${btn('exam',l,k,'primary wide',dis||off)}</div>`;
+  return `${banner('gate','Examinations',`${g.used} done this year · no limit`)}<section>${p.passed?`<div class="card"><h3>${p.degree||'Examination'} graduate</h3><p>${p.degree&&!p.selected?'A degree is not yet an office.':'You may seek an official post under Deeds.'}</p></div>`:`<div class="card"><h3>Eligibility</h3>${S.examInfo(g).map(([l,v])=>`<p class="${v?'good':'bad'}">${v?'✓':'✗'} ${l}</p>`).join('')}<p class="note">Learning ${p.smarts}. Study raises it.</p>${btn('do','Study the classics','study','wide',off||p.age<6)}</div>
+  ${step('1. Prefecture test',p.recommended?'Recommended. Go on to the capital.':'Win a place as a candidate. Learning and standing help.','local','Sit the prefecture test',!ok||!!p.recommended||p.triedLocal===g.year)}
+  ${step('2. Mingjing · classics',`Tests memory of the classics. Easier, less prestige. Journey ${cash(S.fare(p))}. Failure costs spirit.`,'mingjing','Travel and sit Mingjing',!ok||!p.recommended||g.money<S.fare(p))}
+  ${step('2. Jinshi · letters and policy',`Very hard, high prestige. Journey ${cash(S.fare(p))}. Failure costs spirit.`,'jinshi','Travel and sit Jinshi',!ok||!p.recommended||g.money<S.fare(p))}`}
+  ${p.degree&&!p.selected?step('3. Personnel selection','Judged on bearing, speech, calligraphy and legal reasoning.','select','Stand for selection',p.triedSelect===g.year):''}${btn('go','Back','life','quiet wide')}</section>`},
+ adopt(){const why=S.adoptBlock(g),p=S.me(g),off=!!why||g.used>=S.cap(g)||!p.alive;
+  return `${banner('courtyard','Adoption','Securing an heir')}<section><p class="note">Tang law favoured a same-surname kinsman of the next generation. A foundling aged three or under could take your surname. Uses one action.</p>${why?`<p class="bad">${why}</p>`:''}
+  ${S.nephews(g).map(c=>`<div class="card row">${A.portrait(c,64)}<div class="grow"><h3>${esc(S.full(c))}, ${c.age}</h3><p>Your brother’s son · learning ${c.smarts}</p></div>${btn('adoptKid','Adopt',c.id,'primary',off)}</div>`).join('')||'<p class="note">No young nephew of your surname is available.</p>'}
+  ${btn('adoptKid','Take in a foundling','foundling','primary wide',off)}${btn('go','Back','life','quiet wide')}</section>`},
+ menu(){const slots=[1,2,3].map(n=>{const s=ID.save.read(n);if(!s)return `<div class="card row"><div class="seal">${n}</div><div class="grow"><h3>Empty slot</h3><p>Begin a new family</p></div>${btn('new','New',n,'primary')}</div>`;
+   const p=s.people[s.current];S.tag(s);return `<div class="card row">${A.portrait(p,64)}<div class="grow"><h3>House of ${esc(s.surname)}</h3><p>${esc(S.full(p))}, ${p.age} · Gen ${s.generation}</p></div><div class="stack">${btn('load','Continue',n,'primary')}${btn('wipe','Delete',n,'quiet')}</div></div>`}).join('');
+  return `${banner('palace','The Imperial Dynasty','China Edition · 王朝')}<section>${slots}${btn('import','Restore from a backup code','','quiet wide')}<p class="note">Early build: Tang period, core life and heirs. Saves stay in this browser.</p></section>`},
+ period(){return `${banner('gate','Choose an age','Only Tang is playable so far')}<section class="grid">${ID.periods.map(p=>`<button class="period ${p.rules?'':'locked'}" data-act="period" data-arg="${p.id}" ${p.rules?'':'disabled'}><span class="zh">${p.zh}</span><strong>${p.name}</strong><small>${p.years}</small><small class="tag">${p.rules?'Playable · early':p.next?'Planned next':'Not yet built'}</small></button>`).join('')}</section><section>${btn('menu','Back','','quiet wide')}</section>`},
+ create(){const R=ID.period(draft.period).rules,opt=(o,v)=>o.map(([k,l])=>`<option value="${k}" ${k===v?'selected':''}>${l}</option>`).join('');
+  const bg=R.backgrounds[draft.background];
+  return `${banner('courtyard','A new life','Tang · Kaiyuan 2')}<section><div class="card row">${A.portrait({look:draft.background,seed:draft.look,gender:draft.background==='heir'?'male':draft.gender,age:22,status:bg.status},112)}<div class="grow"><h3>${bg.name}</h3><p>${cash(bg.wealth)} cash · standing ${bg.status}</p><p class="note">Preview at age 22${bg.royal?' · surname Li · fictional family':''}${draft.background==='heir'?' · a male role in Tang':''}</p>${btn('look','Change face')}</div></div>
+  <label>Family name<input id="family" maxlength="12" value="${esc(draft.family)}" placeholder="Random"></label><label>Given name<input id="given" maxlength="16" value="${esc(draft.given)}" placeholder="Random"></label>
+  <label>Gender<select id="gender">${opt([['female','Female'],['male','Male']],draft.gender)}</select></label>
+  <label>Birth household<select id="background">${opt(Object.entries(R.backgrounds).map(([k,v])=>[k,v.name]),draft.background)}</select></label>
+  <label>Birthplace<select id="place">${opt(R.places.map(x=>[x,x]),draft.place)}</select></label>
+  <label>Temperament<select id="trait">${opt([['','Random'],...['diligent','gentle','bold','clever','proud','generous','cautious','restless'].map(x=>[x,x[0].toUpperCase()+x.slice(1)])],draft.trait)}</select></label>
+  <div class="pair">${btn('random','Random life')}${btn('begin','Begin life','','primary')}</div>${btn('menu','Back','','quiet wide')}</section>`},
+ life(){const p=S.me(g),R=S.rules(g);
+  return `${banner(homeArt(),esc(S.full(p)),esc(S.eraLabel(g)))}<section>${(r=>`<div class="card"><h3>Emperor: ${esc(r.name)}</h3><p>Reign era: ${r.era?esc(r.era):'not yet chosen'} · year ${g.year-r.start+1} of the reign · ${g.year} CE</p><p class="note">Acceded ${r.start}${r.fictional?' · fictional':''}</p>${btn('reigns','Reign history')}${!r.era&&r.id===p.id?btn('askReign','Choose reign name','','primary'):''}</div>`)(S.reign(g))}<div class="card profile row">${A.portrait(p,104)}<div class="grow"><p><strong>Age ${p.age}</strong> · ${p.job?R.jobs[p.job].name:p.age<6?'Child':p.age<16?'Pupil':'At home'}</p><p class="note">${p.trait} · generation ${g.generation}</p><p class="coin">◎ ${cash(g.money)} cash${g.debt?` · <span class="bad">owes ${cash(g.debt)}</span>`:''}</p></div></div>
+  ${(h=>`<div class="card">${S.titleOf(p)||h.title?`<h3>${S.titleOf(p)||h.title}</h3>`:''}<p><strong>Home:</strong> ${h.home}</p><p><strong>Attendants:</strong> ${h.care}</p><p><strong>Your duties:</strong> ${h.duty}</p>${p.royal?`<p>Imperial favour ${p.favor||0}${p.royal==='heir'?` · suspicion ${p.danger||0}`:''}</p>`:''}</div>`)(S.household(g,p))}
+  <div class="card">${bar('Health',p.health,'#4f8a72')}${bar('Spirit',p.happy,'#c9787e')}${bar('Learning',p.smarts,'#547a9b')}${bar('Standing',p.status,'#b08a3e')}</div>
+  ${p.alive?btn('age','Advance one year','','primary wide big'):btn('dead','Choose who continues','','primary wide big')}
+  ${p.royal==='emperor'?btn('go','朝 Govern the empire','court','primary wide'):''}${btn('go','科 Examinations','exam','wide')}${btn('go','嗣 Adoption','adopt','wide')}
+  ${btn('go',`大事 Major events${(g.news||[]).some(n=>!n.seen)?' ●':''}`,'events','wide')}
+  <h2>Chronicle</h2><ol class="log">${g.log.slice(0,30).map(l=>`<li><time>${l.y}</time>${esc(l.t)}</li>`).join('')}</ol></section>`},
+ act(){const p=S.me(g),R=S.rules(g);
+  return `${banner('study','Activities',`${g.used} done this year · no limit`)}<section class="grid">${Object.entries(S.acts).filter(([,a])=>a.ok(p,g)).map(([k,a])=>`<button class="tile" data-act="do" data-arg="${k}" ${g.used>=S.cap(g)||!p.alive?'disabled':''}>${A.scene(a.art)}<span>${a.name}</span></button>`).join('')||'<p>Too young for activities. Advance a year.</p>'}</section>
+  <section><h2>Livelihood</h2>${Object.entries(R.jobs).map(([k,j])=>{const why=S.jobBlock(g,k);return `<div class="card row"><div class="grow"><h3>${j.name}</h3><p>${cash(j.income)} cash a year${why?` · <span class="bad">${why}</span>`:''}</p></div>${p.job===k?btn('quit','Leave',k,'quiet'):btn('job','Take up',k,'',!!why||!p.alive)}</div>`}).join('')}</section>`},
+ family(){const p=S.me(g);
+  const card=q=>`<button class="kin ${q.alive?'':'dead'} ${q.id===p.id?'you':''}" data-act="who" data-arg="${q.id}">${A.portrait(q,62)}<strong>${esc(q.given)}</strong><small>${q.adopted?'adopted · ':''}${S.relation(g,q)} · ${q.alive?q.age:'✝ '+q.died}</small></button>`;
+  const ids=a=>a.map(i=>g.people[i]).filter(Boolean);
+  const parents=ids(p.parents),grand=ids(parents.flatMap(x=>x.parents)),sibs=Object.values(g.people).filter(q=>q.id!==p.id&&q.parents.some(i=>p.parents.includes(i))),kids=ids(p.children),gk=ids(kids.flatMap(k=>k.children));
+  const tier=(l,a)=>a.length?`<div class="tier"><h3>${l}</h3><div>${a.map(card).join('')}</div></div>`:'';
+  const offers=S.proposals(g);
+  return `${banner('garden',`House of ${esc(g.surname)}`,`Generation ${g.generation}`)}<section class="tree">${tier('Grandparents',grand)}${tier('Parents',parents)}${tier('You and spouse',[p,...ids(p.spouse?[p.spouse]:[])])}${tier('Brothers and sisters',sibs)}${tier('Children',kids)}${tier('Grandchildren',gk)}</section>
+  <section>${p.spouse&&g.people[p.spouse]?.alive&&p.alive?btn('divorce','Seek separation by mutual consent','','quiet wide'):''}
+  ${btn('go','Adopt an heir','adopt','wide')}
+  ${offers.length?`<h2>Marriage proposals</h2>${offers.map((o,i)=>`<div class="card"><div class="row">${A.portrait(o,84)}<div class="grow"><h3>${o.family} ${o.given}, ${o.age}</h3><p>${o.trait} · standing ${o.status} · learning ${o.smarts}</p><p>Gifts ${cash(p.gender==='male'?o.gift:o.gift/2)} · dowry ${cash(o.dowry)}</p></div></div>${btn('marry','Accept this match',i,'primary wide')}</div>`).join('')}`:p.age<16?'<p class="note">Marriage proposals begin at 16.</p>':''}
+  ${g.archive.length?`<h2>Ancestral record</h2><ol class="log">${g.archive.slice(-60).reverse().map(r=>`<li><time>${r[2]}–${r[3]||'?'}</time>${esc(r[1])}</li>`).join('')}</ol>`:''}</section>`},
+ wealth(){const R=S.rules(g),F=S.finances(g),net=F.reduce((s,x)=>s+x[1],0),worth=g.money-g.debt+g.props.reduce((s,x)=>s+R.property.find(t=>t.id===x.id).price*.8,0);
+  return `${banner('market','Household accounts',R.coin)}<section><div class="card totals"><div><small>Cash</small><strong>${cash(g.money)}</strong></div><div><small>Debt</small><strong>${cash(g.debt)}</strong></div><div><small>Net worth</small><strong>${cash(worth)}</strong></div></div>
+  <div class="card"><h3>This year</h3>${F.map(([l,v])=>`<div class="line"><span>${l}</span><b class="${v<0?'bad':'good'}">${v>0?'+':''}${cash(v)}</b></div>`).join('')||'<p>Your family still supports you.</p>'}<div class="line sum"><span>Expected</span><b>${cash(net)}</b></div></div>
+  ${[['Businesses',['shop','teahouse','eatery','weaving','silk','caravanco','house']],['Residences',['hut','court','mansion','retreat','compound']],['Land',['field','orchard','tenant']],['Other assets',null]].map(([name,ids])=>{const known=['shop','teahouse','eatery','weaving','silk','caravanco','house','hut','court','mansion','retreat','compound','field','orchard','tenant'],inc=id=>ids?ids.includes(id):!known.includes(id),T=R.property.filter(t=>inc(t.id)),own=g.props.map((x,i)=>[x,i,R.property.find(t=>t.id===x.id)]).filter(o=>inc(o[0].id));if(!T.length&&!own.length)return '';const sum=k=>cash(own.reduce((a,o)=>a+(o[2][k]||0),0));
+  return `<details class="card" data-cat="${name}" ${OPEN[name]?'open':''}><summary><strong>${name}</strong> · ${own.length} owned</summary><p class="note">List value ${sum('price')} · upkeep ${sum('upkeep')} · yield ${sum('yield')} a year</p>${own.map(([x,i,t])=>`<div class="line"><span>${t.name} #${x.no||i+1}<br><small>${x.place||'Location not recorded'} · owned since ${x.bought}, ${esc(x.by)}</small></span>${btn('sell',`Sell ${cash(t.price*.8)}`,i,'quiet')}</div>`).join('')}
+  <h3>For sale</h3>${T.map(t=>`<p><strong>${t.name}</strong><br>${cash(t.price)} each · upkeep ${cash(t.upkeep)}${t.yield?` · yields ${cash(t.yield)}`:''}</p><div class="pair">${btn('qty','−',t.id+':-1')}<input type="number" min="1" max="100" inputmode="numeric" data-q="${t.id}" value="${QTY[t.id]||1}">${btn('qty','+',t.id+':1')}</div>${btn('buy','Review purchase',t.id,'wide',S.me(g).age<16||!S.me(g).alive)}`).join('')}</details>`}).join('')}</section>`},
+ more(){return `${banner('courtyard','Archive','Save and records')}<section>${btn('save','Save now','','primary wide')}${btn('export','Show backup code','','wide')}${btn('menu','Return to main menu','','quiet wide')}<p class="note">${saved?'Autosaved in this browser after every action.':'This browser is blocking storage. Copy a backup code before closing.'}</p></section>`}
+};
+
+function render(){
+ app.innerHTML=views[view]();
+ const inGame=['life','act','family','wealth','more','exam','adopt','court','house','events','hall','lineage'].includes(view);
+ nav.hidden=!inGame;
+ if(inGame)nav.innerHTML=[['life','命','Life'],['act','藝','Deeds'],['family','家','Family'],['house','后','Household'],['wealth','財','Wealth'],['more','卷','Archive']].map(([v,z,l])=>`<button data-act="go" data-arg="${v}" class="${view===v?'on':''}"><span>${z}</span>${l}</button>`).join('');
+ if(view==='family')app.querySelector('section')?.insertAdjacentHTML('afterbegin',btn('hall','Family Ancestral Hall 祠堂','','primary wide')+btn('lineage','Full family lineage 家譜','','wide'));
+ if(view==='wealth'){const H=g.horses||[],V=g.invest||[];app.querySelector('section')?.insertAdjacentHTML('beforeend',`<details class="card" data-cat="horses" ${OPEN.horses?'open':''}><summary><strong>Horses and stables</strong> · ${H.length}</summary>${H.map(h=>`<p><strong>${h.name}</strong> · ${h.kind}<br><small>${h.coat}, ${h.temper}, age ${g.year-h.born} · quality ${h.quality} · health ${h.health} · training ${h.training}<br>Paid ${cash(h.price)} in ${h.bought} by ${esc(h.by)}</small></p><div class="pair">${btn('horse','Train · 1,000','train:'+h.id)}${btn('horse','Sell '+cash(S.horseValue(g,h)),'sell:'+h.id,'quiet')}</div>`).join('')}<h3>For sale</h3>${S.HORSES.map((h,i)=>btn('horse',h[0]+' · '+cash(h[1]),'buy:'+i,'wide',g.money<h[1])).join('')}</details><details class="card" data-cat="ventures" ${OPEN.ventures?'open':''}><summary><strong>Investments</strong> · ${V.filter(v=>!v.done).length} open</summary><p class="note">Returns are uncertain: about one in five loses 60%.</p>${V.slice(-8).map(v=>`<p>${v.name} · ${cash(v.amt)}<br><small>${v.done?'Returned '+cash(v.back):'Due '+v.due}</small></p>`).join('')}${S.VENTURES.map((v,i)=>btn('venture',v[0]+' · '+cash(v[1])+' · '+v[2]+' yr',i,'wide',g.money<v[1])).join('')}</details>`)}
+ if(view==='house'){const m=S.married(g);if(m){const h=m.h,p=S.me(g),o=S.origin(g,h),b=p.bond||{husband:50,inlaws:40,court:60},kin=[...new Set([...p.parents,...p.parents.flatMap(i=>g.people[i]?.children||[])])].filter(i=>i!==p.id&&g.people[i]?.alive);
+  app.querySelector('section')?.insertAdjacentHTML('afterbegin',`<div class="card"><h3>A princess’s married life</h3><p>${m.widow?'Widowed since '+h.died:'Married to '+esc(S.full(h))+(h.office?', '+h.office+' (駙馬)':'')}</p><p class="note">His family: ${esc(o.family)}, ${o.line}. Father-in-law ${esc(o.father)}, ${o.job}; mother-in-law ${esc(o.mother)}.<br>Residence: ${p.royal==='prince'?'your own princess’s residence':'your husband’s household'}. Children: ${p.children.length}.</p><p>${m.widow?'':'Husband '+b.husband+' · '}In-laws ${b.inlaws} · Birth family ${b.court}</p>${m.widow?'':btn('wed_life','Time with your husband','husband','wide')}${btn('wed_life','Call on your in-laws','inlaws','wide')}${btn('wed_life','Visit your birth family','court','wide')}${kin.slice(0,6).map(i=>btn('who',esc(S.full(g.people[i])),i,'quiet')).join('')}</div>`)}}
+ if(view==='wealth'){const box=(k,t,body)=>`<details class="card" data-cat="${k}" ${OPEN[k]?'open':''}><summary><strong>${t}</strong></summary>${body}</details>`,I=g.items||[];
+  app.querySelector('section')?.insertAdjacentHTML('beforeend',box('collect','Collections · '+I.length,I.map(x=>`<p>${x.name} · quality ${x.quality}<br><small>Paid ${cash(x.price)} in ${x.year} by ${esc(x.by)}</small></p>${btn('life','Sell '+cash(Math.round(x.price*.6)),'sell:'+x.id,'quiet')}`).join('')+S.COLLECT.map((c,i)=>btn('life',c[0]+' · '+cash(c[1]),'collect:'+i,'wide',g.money<c[1])).join(''))
+  +box('gather','Gatherings',S.GATHER.map((c,i)=>btn('life',c[0]+' · '+cash(c[1]),'gather:'+i,'wide',g.money<c[1])).join(''))
+  +box('charity','Charity and funds',`<label>Amount<input id="gift" type="number" min="100" value="1000" inputmode="numeric"></label><label>Cause<select id="cause">${S.CAUSES.map((c,i)=>`<option value="${i}">${c}</option>`).join('')}</select></label>${btn('give','Give once','gift','wide')}${btn('give','Endow a fund (yearly cost: one tenth)','fund','wide')}`+(g.funds||[]).map(x=>`<p>${x.cause} fund · since ${x.since}<br><small>Endowed ${cash(x.given)} · ${cash(x.annual)} a year</small></p>${btn('life','Close fund','end:'+x.id,'quiet')}`).join(''))
+  +box('ledger','Spending record',(g.ledger||[]).slice(-20).reverse().map(x=>`<p>${x.y} · ${x.what} · ${cash(x.amt)}</p>`).join('')||'<p>Nothing yet.</p>'))}
+}
+const NAMES=ID.sim.NAMES,ENDS=ID.sim.ENDS;
+function show(html){modal.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${html}</div>`;modal.hidden=false}
+const close=()=>{modal.hidden=true;modal.innerHTML=''};
+const note=t=>show(`<p class="lead">${esc(t)}</p>${btn('close','Continue','','primary wide')}`);
+const announce=n=>show(`<div class="news ${n.kind}"><p class="seal2">大事 · Major event</p>${A.portrait(n.who,120)}<h2>${esc(n.title)}</h2><p class="lead">${esc(n.text)}</p><p>${n.y} · your age ${n.age}</p></div>${S.hall(g).filter(x=>!x.q.memorial&&x.q.died===g.year&&x.q.id===n.who.id).map(x=>choose(x.q)).join('')}${btn('ack','Acknowledge',n.id,'primary wide big')}`);
+const reignForm=(msg='')=>show(`<h2>Proclaim your reign name</h2>${msg?`<p class="bad">${esc(msg)}</p>`:''}<label>Reign name (年號)<input id="reignName" maxlength="24" autocomplete="off"></label><p class="note">Gameplay simplification: year 1 begins at once. Tang courts often waited for the new year.</p><p id="reignHint" class="note"></p>${btn('suggest','Suggest a name','','wide')}${btn('setReign','Confirm','','primary wide')}`);
+function checkState(){
+ if(!g)return;const p=S.me(g),n=(g.news||[]).find(x=>!x.seen);
+ if(n)announce(n);
+ else if(!p.alive){const h=S.heirs(g);
+  show(`${A.scene('courtyard')}<h2>${esc(S.full(p))} · ${p.born}–${p.died}</h2><p>${h.length?'Who carries the family forward?':'No living relative remains to carry the line.'}</p>${h.map(c=>`<div class="card row">${A.portrait(c,64)}<div class="grow"><h3>${esc(S.full(c))}, ${c.age}</h3><p>${S.relation(g,c)} · ${c.trait} · health ${c.health} · learning ${c.smarts} · ${c.spouse?'married':'unmarried'}</p></div>${btn('heir','Continue',c.id,'primary')}</div>`).join('')}${btn('close','Read the chronicle first','','quiet wide')}${h.length?'':btn('menu','Main menu','','wide')}`)}
+ else if(g.pending[0]==='reign')reignForm();
+ else if(g.pending.length){const e=ID.events.find(x=>x.id===g.pending[0]);
+  show(`${A.scene(e.art)}<h2>${e.title}</h2><p class="lead">${/capping|hairpin/.test(e.id)?esc(S.riteText(g))+(S.riteCost(g)?` A careful rite costs ${S.riteCost(g).toLocaleString()} cash.`:''):e.text}</p>${e.choices.map((c,i)=>btn('answer',c[0],i,'wide')).join('')}`)}
+}
+function readDraft(){if(view!=='create')return;for(const k of ['family','given','gender','background','place','trait'])draft[k]=$('#'+k).value}
+
+const actions={
+ wed_life(k){const r=S.wed_life(g,k);autosave();return ()=>note(r)},
+ incorporate(id){S.incorporate(g,id);autosave()},
+ life(a){const [k,i]=a.split(':'),r=S.life(g,k,+i);autosave();return ()=>note(r)},
+ give(k){const n=Number($('#gift').value),i=+$('#cause').value;return ()=>show(`<h2>${S.CAUSES[i]}</h2><p>${k==='fund'?'Endow':'Give'} <strong>${cash(n||0)}</strong> cash?${k==='fund'?' Then '+cash(Math.round(n/10))+' each year until closed.':''}</p>${btn('giveYes','Confirm',k+':'+i+':'+n,'primary wide')}${btn('close','Cancel','','wide')}`)},
+ giveYes(a){const [k,i,n]=a.split(':'),r=S.life(g,k,+i,+n);close();autosave();return ()=>note(r)},
+ suggest(){const used=(g.reigns||[]).map(r=>r.era||'').join(' '),box=$('#reignName');let a,b,c;do{a=NAMES[Math.random()*NAMES.length|0];b=ENDS[Math.random()*ENDS.length|0];c=a[0]+b[0]}while(c===box.value.slice(0,2)||used.includes(c));box.value=c+' '+a[1]+b[1];$('#reignHint').textContent=`Characters suggest “${a[2]} ${b[2]}”. Confirm, suggest another, or type your own.`;return false},
+ horse(a){const [k,i]=a.split(':'),r=S[k+'Horse'](g,+i);autosave();return ()=>note(r)},
+ venture(i){const r=S.invest(g,+i);autosave();return ()=>note(r)},
+ lineage(){view='lineage'},
+ hallTab(a){hallTab=a},
+ enshrine(a){const r=S.enshrine(g,+a||a);autosave();return ()=>note(r)},
+ askReign(){if(!(g.reigns||[]).length||g.reigns.at(-1).id!==g.current){(g.reigns=g.reigns||[]).push({id:g.current,name:S.full(S.me(g)),era:null,start:g.year,age:S.me(g).age,fictional:true})}return ()=>reignForm()},
+ setReign(){const msg=S.nameReign(g,$('#reignName').value);if(msg)return ()=>reignForm(msg);close();autosave();return ()=>checkState()},
+ reigns(){const L=[...(g.reigns||[])].reverse();return ()=>show(`<h2>Reign history</h2>${L.map(r=>`<div class="card"><h3>${esc(r.name)}</h3><p>${esc(r.era||'Not yet named')} · ${r.start}–${r.end||'present'} · ${(r.end||g.year)-r.start+1} year(s)</p><p class="note">${r.age!=null?'Acceded aged '+r.age+' · ':''}${r.deathAge!=null?'died aged '+r.deathAge+' · ':''}${r.prev?'after '+esc(r.prev)+' · ':''}${r.next?'followed by '+esc(r.next):''}</p></div>`).join('')||'<p>No succession has happened in your story yet.</p>'}${btn('close','Close','','primary wide')}`)},
+ new(n){slot=+n;g=null;view='period'},
+ load(n){slot=+n;g=ID.save.read(slot);S.tag(g);view='life';return ()=>checkState()},
+ wipe(n){return ()=>show(`<p class="lead">Delete the family in slot ${n}? This cannot be undone.</p>${btn('reallyWipe','Delete',n,'wide')}${btn('close','Keep','','primary wide')}`)},
+ reallyWipe(n){ID.save.remove(+n);close()},
+ period(id){draft={period:id,family:'',given:'',gender:'female',background:'farmer',place:'Chang’an',trait:'',look:'a1'};view='create'},
+ look(){readDraft();draft.look='a'+Math.floor(Math.random()*1e6)},
+ random(){const R=ID.period(draft.period).rules,r=a=>a[Math.floor(Math.random()*a.length)];Object.assign(draft,{family:'',given:'',gender:r(['female','male']),background:r(Object.keys(R.backgrounds)),place:r(R.places),trait:'',look:'a'+Math.random()})},
+ begin(){readDraft();g=S.newGame({...draft,family:draft.family.trim(),given:draft.given.trim()});S.me(g).seed=draft.look;view='life';autosave()},
+ menu(){close();g=null;view='menu'},
+ go(v){view=v},
+ age(){S.ageUp(g);autosave();return ()=>checkState()},
+ dead(){return ()=>checkState()},
+ answer(i){const out=S.answer(g,+i);close();autosave();return ()=>{if(g.pending.length)checkState();else if(out)note(out)}},
+ consort(i){const r=S.takeConsort(g,+i);autosave();return ()=>note(r)},
+ read(id){return ()=>announce(g.news.find(n=>n.id==id))},
+ ack(id){const n=g.news.find(n=>n.id==id);if(n)n.seen=true;close();autosave();return ()=>checkState()},
+ rank(a){const [id,d]=a.split(':'),r=S.rankMove(g,id,d);autosave();return ()=>note(r)},
+ matter(k){S.matter(g,k);autosave();return ()=>checkState()},
+ name(id){S.designate(g,id);autosave();return ()=>checkState()},
+ exam(k){const r=S.examStep(g,k);autosave();return ()=>note(r)},
+ adoptKid(id){const r=S.adopt(g,id);autosave();return ()=>note(r)},
+ do(k){const r=S.act(g,k);autosave();return ()=>{if(r)note(r)}},
+ job(k){if(!S.jobBlock(g,k)){S.me(g).job=k;autosave()}},
+ quit(){S.me(g).job=null;autosave()},
+ marry(i){const r=S.marry(g,+i);autosave();return ()=>g.pending.length?checkState():note(r)},
+ divorce(){return ()=>show(`<p class="lead">End this marriage by mutual consent?</p>${btn('reallyDivorce','Separate','','wide')}${btn('close','Stay married','','primary wide')}`)},
+ reallyDivorce(){S.divorce(g);close();autosave()},
+ qty(a){const [id,d]=a.split(':');QTY[id]=Math.min(100,Math.max(1,(QTY[id]||1)+ +d))},
+ buy(id){const t=S.rules(g).property.find(x=>x.id===id),n=QTY[id]||1,total=t.price*n,short=total-g.money;return ()=>show(`<h2>${n} × ${t.name}</h2><p>Unit ${cash(t.price)} · total <strong>${cash(total)}</strong></p>${short>0?`<p class="bad">You can afford ${Math.floor(g.money/t.price)}. Short by ${cash(short)}.</p>`:btn('buyYes','Confirm purchase',id,'primary wide')}${btn('close','Cancel','','wide')}`)},
+ buyYes(id){const r=S.buy(g,id,QTY[id]||1);close();autosave();return ()=>note(r)},
+ concubine(){const r=S.takeConcubine(g);autosave();return ()=>note(r)},
+ sell(i){S.sell(g,+i);autosave()},
+ hall(){close();if(view!=='hall'){hallFrom=view;try{history.pushState({hall:1},'','#hall')}catch(e){}}view='hall'},
+ back(){view=view==='lineage'?'family':hallFrom;try{history.replaceState(null,'','#')}catch(e){}},
+ respects(){const r=S.respects(g);autosave();return ()=>note(r)},
+ memo(a){const [id,k]=a.split(':'),r=S.memorial(g,+id||id,k);autosave();return ()=>g.pending.length||(g.news||[]).length&&document.querySelector('.news')?checkState():note(r)},
+ who(id){const q=g.people[id];return ()=>show(`${q.enshrined?`<p><strong>Honoured ancestor</strong>, enshrined ${q.enshrined.year}: ${q.enshrined.why.join(' · ')}</p>`:''}${q.alive?'':`<p class="note">Died ${q.died}, aged ${q.died-q.born} · ${q.memorial==='hall'?'honoured in family rites':q.memorial?'buried with family memorial':'memorial undecided'}</p>`}<div class="row">${A.portrait(q,110)}<div class="grow"><h2>${esc(S.full(q))}</h2><p>${S.titleOf(q)?S.titleOf(q)+' · ':''}${S.relation(g,q)} · ${q.alive?'age '+q.age:q.born+'–'+q.died}</p><p>${q.trait} · ${q.job?S.rules(g).jobs[q.job].name:'no recorded trade'}</p>${q.rite?`<p><strong>Coming of age, ${q.rite.y}</strong> · ${q.rite.form}<br>${esc(q.rite.text)}</p>`:''}${q.adopted?`<p>Adopted ${q.adopted.year}. Born to ${esc(q.adopted.from)}.</p>`:''}</div></div>${bar('Health',q.health,'#4f8a72')}${bar('Learning',q.smarts,'#547a9b')}${bar('Standing',q.status,'#b08a3e')}${btn('close','Close','','primary wide')}`)},
+ heir(id){S.succeed(g,id);close();view='life';autosave()},
+ heirless(){close()},
+ save(){autosave();return ()=>note(saved?'Saved.':'This browser is blocking storage. Use a backup code.')},
+ export(){const code=JSON.stringify(g);return ()=>show(`<h2>Backup code</h2><p>Copy and keep this text.</p><textarea id="code" readonly>${esc(code)}</textarea>${btn('copy','Copy','','primary wide')}${btn('close','Close','','quiet wide')}`)},
+ copy(){const t=$('#code');t.select();navigator.clipboard?.writeText(t.value).catch(()=>{})},
+ import(){return ()=>show(`<h2>Restore</h2><p>Paste a backup code. It fills the first empty slot.</p><textarea id="code"></textarea><p id="err" class="bad"></p>${btn('restore','Restore','','primary wide')}${btn('close','Cancel','','quiet wide')}`)},
+ restore(){const s=ID.save.parse($('#code').value),n=[1,2,3].find(n=>!ID.save.read(n));if(!s){$('#err').textContent='That code is not a valid save.';return false}if(!n){$('#err').textContent='Delete a slot first.';return false}ID.save.write(n,s);close()},
+ close(){close()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,keep=a==='copy';const before=view;
+ const G=g,was=g&&S.snap(g);let after=actions[a](b.dataset.arg);
+ if(G&&g===G&&S.news(g,was)){autosave();after=checkState}if(after===false||keep)return;render();if(view!==before)scrollTo(0,0);if(after)after()});
+document.addEventListener('change',e=>{if(view==='create'&&e.target.matches('select')){readDraft();render()}});
+render();
+})();
+
+</script>
+
+</body>
+</html>
